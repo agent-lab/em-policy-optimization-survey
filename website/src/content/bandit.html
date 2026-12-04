@@ -1,0 +1,59 @@
+<p>Two actions with signal \(A=(A_1,A_2)\) and temperature \(\alpha\). A single logit \(\theta\) parameterizes the policy, \(\pi_\theta=(\sigma(\theta),\,1-\sigma(\theta))\). The likelihood of optimality is \(\log p(\mathcal{O}{=}1;\theta)=\log\mathbb{E}_{a\sim\pi_\theta}[e^{A(a)/\alpha}]\). The bound is \(\mathrm{ELBO}(q,\theta)=\mathbb{E}_q[A/\alpha]-D_{\mathrm{KL}}(q\,\|\,\pi_\theta)\), concave in \(\theta\). The <span class="e-word">E-step</span> sets \(q\propto\pi_\theta e^{A/\alpha}\), whose logit is \(\theta+(A_1-A_2)/\alpha\), so the bound touches the likelihood. The <span class="m-word">M-step</span> slides along that frozen bound to the maximizer, \(\theta\leftarrow\operatorname{logit} q\). The controls run the paper’s example and let you change the signal, the temperature and the starting logit.</p>
+
+<div class="widget wide" id="bandit-demo">
+  <div class="widget-head">
+    <span class="w-title">Two-action bandit</span>
+    <span class="w-sub">Step through EM by hand; each step checks the inequality it claims.</span>
+  </div>
+  <div class="bandit-grid">
+    <div class="bd-panel">
+      <div class="bd-plot" id="bd-plot"></div>
+      <div class="bd-bars" id="bd-bars"></div>
+      <p class="bd-bars-key">Bars show the probability of action 1; the numbers give both actions.</p>
+      <p class="bd-status" id="bd-status"></p>
+    </div>
+    <div class="bd-panel">
+      <div class="bd-controls">
+        <div class="bd-btns">
+          <button type="button" class="bd-btn is-e" id="bd-estep">E-step</button>
+          <button type="button" class="bd-btn is-m" id="bd-mstep">M-step</button>
+          <button type="button" class="bd-btn" id="bd-partial" title="Move a fraction λ of the way to the bound's maximizer">Partial M-step</button>
+          <button type="button" class="bd-btn" id="bd-run" aria-pressed="false">Run 3 iterations</button>
+          <button type="button" class="bd-btn is-ghost" id="bd-reset">Reset</button>
+        </div>
+        <div class="bd-row"><label for="bd-lambda">λ (partial)</label><input type="range" id="bd-lambda" min="0.05" max="1" step="0.05" value="0.55"><output id="bd-lambda-v"></output></div>
+        <p class="bd-group-title">Signal</p>
+        <div class="bd-mode" role="radiogroup" aria-label="Signal">
+          <label><input type="radio" name="bd-mode" value="fixed" checked> Fixed \(A\)</label>
+          <label><input type="radio" name="bd-mode" value="reest"> Re-estimated \(\hat A\)</label>
+        </div>
+        <div class="bd-row"><label for="bd-a1">\(A_1\)</label><input type="range" id="bd-a1" min="-3" max="3" step="0.1" value="1"><output id="bd-a1-v"></output></div>
+        <div class="bd-row"><label for="bd-a2">\(A_2\)</label><input type="range" id="bd-a2" min="-3" max="3" step="0.1" value="-1"><output id="bd-a2-v"></output></div>
+        <div class="bd-row"><label for="bd-alpha">\(\alpha\)</label><input type="range" id="bd-alpha" min="0.2" max="4" step="0.05" value="1"><output id="bd-alpha-v"></output></div>
+        <div class="bd-row"><label for="bd-theta0">\(\theta_0\)</label><input type="range" id="bd-theta0" min="-5" max="5" step="0.1" value="-1.5"><output id="bd-theta0-v"></output></div>
+        <div class="bd-btns"><button type="button" class="bd-btn is-ghost" id="bd-paper">Reset to the paper’s example</button></div>
+        <table class="bd-readout" id="bd-readout">
+          <tbody>
+            <tr><th>\(\theta\)</th><td data-k="theta"></td></tr>
+            <tr><th>evidence \(\log p(\mathcal{O}{=}1;\theta)\)</th><td data-k="ev"></td></tr>
+            <tr><th>\(\mathrm{ELBO}(q,\theta)\)</th><td data-k="elbo"></td></tr>
+            <tr><th>gap, evidence \(-\) ELBO</th><td data-k="gap"></td></tr>
+            <tr><th>\(D_{\mathrm{KL}}\big(q\,\|\,p_\theta(a\mid\mathcal{O}{=}1)\big)\)</th><td data-k="gap2"></td></tr>
+            <tr class="bd-sep"><th>return \(\mathbb{E}_{\pi_\theta}[A]\)</th><td data-k="ret"></td></tr>
+            <tr><th>E-step gain \(\mathbb{E}_{q}[A]-\mathbb{E}_{\pi_k}[A]\)</th><td data-k="gain"></td></tr>
+            <tr><th>\(\alpha\,[D_{\mathrm{KL}}(q\|\pi_k)+D_{\mathrm{KL}}(\pi_k\|q)]\)</th><td data-k="jeff"></td></tr>
+          </tbody>
+        </table>
+        <ol class="bd-log" id="bd-log" aria-live="polite"></ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p>The two last rows of the readout check the survey’s return-improvement proposition: for the exponential tilt the E-step’s gain equals \(\alpha\) times the Jeffreys divergence between target and anchor. Switch to the re-estimated signal to see why the guarantee does not chain: the target and the iterates are identical, but each E-step shifts the evidence by \(\mathbb{E}_{\pi_k}[A]/\alpha\), so the evidence at the next anchor can be lower than at the last one while the return still rises.</p>
+<details class="more">
+  <summary>How the numbers are computed</summary>
+  <div class="more-body">
+    <p>Every distribution is stored as a logit. The evidence is a log-sum-exp of log-sigmoids, the KL terms use \(\log\sigma\) directly, and the M-step uses the closed form \(\theta^\star=\operatorname{logit}q\), the unique zero of \(\partial_\theta\,\mathrm{ELBO}(q,\theta)=q(a_1)-\sigma(\theta)\). A partial M-step moves to \(\theta+\lambda(\theta^\star-\theta)\), which cannot lower a concave function, so the generalized-EM guarantee holds for any \(\lambda\in(0,1]\). Each step re-checks the inequalities it claims and marks them ✓. On load the page reproduces the paper’s values to eight digits. The identity \(\log p=\mathrm{ELBO}+D_{\mathrm{KL}}(q\,\|\,p_\theta(a\mid\mathcal{O}{=}1))\) holds to machine precision (the two gap rows always agree).</p>
+  </div>
+</details>

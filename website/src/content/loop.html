@@ -1,0 +1,39 @@
+<div class="steps wide">
+  <div class="step e">
+    <p class="step-head">E-step <span>materialize the target</span></p>
+    <p>With the policy held fixed, maximize a KL-regularized advantage over a free distribution \(q\):</p>
+    <div class="eq">\[ q_{k+1}=\arg\max_q\;\mathbb{E}_{a\sim q}\big[A^{\pi_k}(s,a)\big]-\alpha\,D_{\mathrm{KL}}\big(q(\cdot\mid s)\,\|\,\pi_k(\cdot\mid s)\big) \]</div>
+    <p>The optimum has a closed form, a Boltzmann tilt of the anchor:</p>
+    <div class="eq">\[ q_{k+1}(a\mid s)\;=\;\frac{1}{Z(s)}\,\class{anch}{\pi_k(a\mid s)}\,\class{tilt}{\exp\!\big(A^{\pi_k}(s,a)/\alpha\big)} \]</div>
+    <p class="note">The temperature \(\alpha\) sets how hard the tilt pulls. RWR, AWR and AWAC fix it. REPS, MPO and V-MPO solve for it as the dual variable of a KL budget. As \(\alpha\to0^+\) with a binary reward, the tilt becomes the hard accept-if-correct gate of self-training.</p>
+  </div>
+  <div class="step m">
+    <p class="step-head">M-step <span>project onto the policy</span></p>
+    <p>Now hold that target fixed and fit the parametric policy to it. The forward-KL projection is a mass-covering weighted maximum-likelihood regression:</p>
+    <div class="eq">\[ \theta_{k+1}=\arg\max_\theta\;\mathbb{E}_{a\sim q_{k+1}}\!\big[\class{proj}{\log\pi_\theta(a\mid s)}\big] \]</div>
+    <p>Drawn as samples from the anchor, this is the weighted regression</p>
+    <div class="eq">\[ \max_\theta\;\mathbb{E}_{a\sim\pi_k}\!\big[\class{tilt}{e^{A^{\pi_k}(s,a)/\alpha}}\,\class{proj}{\log\pi_\theta(a\mid s)}\big] \]</div>
+    <p class="note">The weight is formed at \(\pi_k\) and detached from \(\theta\), so the step is a regression onto a target held fixed for the iteration, often with a trust region on \(D_{\mathrm{KL}}(\pi_k\,\|\,\pi_\theta)\). Offline methods anchor on a behavior policy \(\mu\), alignment methods on a frozen reference \(\pi_{\mathrm{ref}}\).</p>
+  </div>
+</div>
+
+<div class="regimes wide">
+  <div>
+    <h3>With a fixed signal</h3>
+    <p>With a frozen reward model or verifier, every iteration ascends one free energy, and the evidence \(\log\mathbb{E}_{\pi_\theta}[e^{S/\alpha}]\) does not decrease. For a binary verifier it is the log-probability of acceptance. The <a href="#bandit">bandit example</a> shows both cases.</p>
+  </div>
+  <div>
+    <h3>With a re-estimated advantage</h3>
+    <p>When the advantage is refit to each new policy, the objective changes every iteration and the bound does not chain. The change in return is bounded below by the E-step’s gain minus the critic error and the projection gap. That gain is nonnegative whenever the target reweights \(\pi_k\) by a nondecreasing function of \(A^{\pi_k}\).</p>
+  </div>
+</div>
+
+<details class="more">
+  <summary>Where the loop comes from: the ELBO identity</summary>
+  <div class="more-body">
+    <p>For an observation \(x\) and a latent \(z\), EM introduces a distribution \(q(z)\) and splits the marginal log-likelihood into a tractable bound and a KL term:</p>
+    <div class="eq">\[ \log p_\theta(x)=\underbrace{\mathbb{E}_{q(z)}[\log p_\theta(x,z)]+\mathcal{H}(q)}_{\mathrm{ELBO}(q,\theta)}+D_{\mathrm{KL}}\big(q(z)\,\|\,p_\theta(z\mid x)\big). \]</div>
+    <p>The E-step maximizes the bound over \(q\), which makes it tight at the posterior; the M-step maximizes it over \(\theta\), so \(\log p_{\theta_{k+1}}(x)\ge\log p_{\theta_k}(x)\). In the policy setting the latent is the action, the model is \(\pi_\theta(a\mid s)\), and the evidence is optimality with the one-step likelihood \(p(\mathcal{O}{=}1\mid s,a)\propto\exp(Q^{\pi_k}(s,a)/\alpha)\). Since \(V^{\pi_k}(s)\) does not depend on \(a\), tilting by \(Q^{\pi_k}\) or by \(A^{\pi_k}\) gives the same target.</p>
+    <p>This likelihood is a one-step relaxation: only the action at \(s\) is latent, \(\pi_k\) acts afterwards, and the future enters through \(Q^{\pi_k}\). In the trajectory-level model every action is latent and the exact posterior scores actions by soft-optimal values instead <span class="cite">(<a href="https://www.roboticsproceedings.org/rss08/p45.html" target="_blank" rel="noopener">Rawlik et al., 2012</a>; <a href="https://arxiv.org/abs/1805.00909" target="_blank" rel="noopener">Levine, 2018</a>)</span>. With the KL anchored on the previous iterate, the non-parametric update is KL-regularized policy iteration, which is policy mirror descent with step size \(1/\alpha\) <span class="cite">(<a href="https://arxiv.org/abs/1901.11275" target="_blank" rel="noopener">Geist et al., 2019</a>; <a href="https://arxiv.org/abs/2003.14089" target="_blank" rel="noopener">Vieillard et al., 2020</a>)</span>.</p>
+  </div>
+</details>

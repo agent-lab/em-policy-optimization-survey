@@ -1,0 +1,71 @@
+---
+// One family of the survey: the paper's introduction, the hand-drawn loop with the family's method cards, the paper's
+// discussion, and each member's E-step and M-step.
+import SecHead from './SecHead.astro';
+import Tex from './Tex.astro';
+import { loopDiagram } from '../lib/clouds';
+import { tex } from '../lib/math';
+import { cards, byFam, type Card } from '../lib/methods';
+import type { FAMILIES } from '../lib/families';
+import paper from '../generated/paper.json';
+
+interface Props { fam: (typeof FAMILIES)[number] }
+const { fam, n } = Astro.props;
+const P = paper as Record<string, string>;
+const k = fam.key;
+const members = byFam(k);
+const KEY_NAME = { anch: 'anchor', tilt: 'tilt', proj: 'projection' } as const;
+
+const card = (c: Card) => `<button type="button" class="mcard${c.boundary ? ' is-boundary' : ''}" data-id="${c.id}">
+  <span class="mcard-head"><span class="mcard-name">${c.name}${c.boundary && !c.name.includes('†') ? '<span class="dag">†</span>' : ''}</span>${c.note ? `<span class="mcard-note">${tex(c.note)}</span>` : ''}</span>
+  <span class="mcard-upd">${tex(c.update)}</span></button>`;
+
+let tray: string;
+if (k === 'canon') {
+  tray = '<div class="tray-cols">' + cards.canon_cols.map((col) =>
+    `<div class="tray-col"><div class="tray-colhead">${col.title}</div>${col.cards.map(card).join('')}</div>`).join('') + '</div>';
+} else {
+  const main = cards[k].filter((c) => !c.boundary);
+  const bnd = cards[k].filter((c) => c.boundary);
+  tray = `<div class="tray-grid">${main.map(card).join('')}</div>`;
+  if (bnd.length) tray += `<div class="tray-rule"><span>boundary cases</span></div><div class="tray-grid">${bnd.map(card).join('')}</div>`;
+}
+---
+<section class={`fam-${k}`}>
+  <SecHead id={`fam-${k}`} title={fam.title} fam />
+  <Tex html={P[`${k}-intro`]} />
+  {fam.extra && <Tex html={fam.extra} />}
+  <div class="loop-block wide" id={`loop-${k}`}>
+    <div class="fig-frame" set:html={loopDiagram(k)} />
+    <div class={`tray tray-${fam.step}`}>
+      <div class="tray-head">
+        <span class="tray-key">{fam.key3.map((x) => <span class={`k-${x}`}>{KEY_NAME[x]}</span>)}</span>
+      </div>
+      <div class="tray-body" set:html={tray} />
+    </div>
+  </div>
+  <div class="folds" id={`${k}-disc`}>
+    <div class="folds-head"><h3 class="label">Discussion</h3></div>
+    <Tex html={P[`${k}-disc-lead`]} />
+    <Tex html={P[`${k}-disc`]} />
+  </div>
+  <details class="more">
+    <summary>The E-step and M-step of each method <span class="count">{members.length}</span></summary>
+    <div class="more-body steps-scroll">
+      <table class="steps-table">
+        <thead><tr><th>Method</th><th>Step</th><th>Update</th></tr></thead>
+        <tbody>
+          {members.flatMap((m) => m.rows.map((r) => (
+            <Fragment>
+              <tr class="st-e">
+                <th rowspan="2" scope="rowgroup"><button type="button" class="linkish" data-id={m.id} set:html={r.label} />{m.boundary && <span class="dag">†</span>}<small>{m.cite}</small></th>
+                <td class="st-step">E-step</td><td set:html={tex(r.e)} />
+              </tr>
+              <tr class="st-m"><td class="st-step">M-step</td><td set:html={tex(r.m)} /></tr>
+            </Fragment>
+          )))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>

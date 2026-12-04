@@ -1,0 +1,27 @@
+<div class="taxo wide">
+  <a class="taxo-label" href="#optimizations">Code-level optimizations: temperature, advantages, filters, anchors, trust regions</a>
+  <div class="mods">
+    <a class="mod fam-exact" href="#fam-exact">
+      <span class="mod-step">Reshapes the E-step</span>
+      <h3>Exact-projection variants</h3>
+      <p>The forward-KL projection stays; the E-step target is reshaped in the source, the anchor or the weight.</p>
+    </a>
+    <a class="mod fam-hard" href="#fam-hard">
+      <span class="mod-step">Both, at \(\alpha\to0^+\)</span>
+      <h3>Zero-temperature EM</h3>
+      <p>The tilt becomes an accept-or-reject gate and the M-step is SFT on the accepted samples.</p>
+    </a>
+    <a class="mod fam-nonw" href="#fam-nonw">
+      <span class="mod-step">Replaces the M-step</span>
+      <h3>Non-weighted-MLE M-step</h3>
+      <p>The projection is a reverse KL, an \(f\)-divergence, or a forward KL beside an added term.</p>
+    </a>
+    <a class="mod fam-match" href="#fam-match">
+      <span class="mod-step">Replaces the M-step</span>
+      <h3>Matching-loss M-step</h3>
+      <p>Diffusion and flow-matching policies, where a weighted score- or flow-matching loss stands in for \(-\log\pi_\theta\).</p>
+    </a>
+  </div>
+  <a class="canon-bar" href="#fam-canon"><strong>Canonical EM loop</strong><span>E-step and M-step, the weighted-MLE backbone</span></a>
+</div>
+

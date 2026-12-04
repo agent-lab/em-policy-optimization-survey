@@ -1,0 +1,10 @@
+---
+// A section head: the title and an optional lede.
+import { tex } from '../lib/math';
+interface Props { id: string; title: string; lede?: string; fam?: boolean }
+const { id, title, lede, fam = false } = Astro.props;
+---
+<div class:list={['sec-head', { fam }]} id={id}>
+  <h2><Fragment set:html={tex(title)} /><a class="anchor" href={`#${id}`} aria-label="Link to this section">#</a></h2>
+  {lede && <p class="lede" set:html={tex(lede)} />}
+</div>

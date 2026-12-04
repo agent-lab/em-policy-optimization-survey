@@ -1,0 +1,33 @@
+---
+// One <template> per method with the drawer's content, rendered at build time; scripts/page.ts clones it into the
+// drawer when a method is selected.
+import { methods } from '../lib/methods';
+import { FAM_NAME } from '../lib/families';
+import { tex } from '../lib/math';
+---
+{methods.map((m) => (
+  <template data-method={m.id}>
+    <p class="dr-fam"><span class={`sw sw-${m.fam}`} />{FAM_NAME[m.fam]}{m.boundary ? ', boundary case' : ''}, {m.y}</p>
+    <h3 class="dr-name" id="drawer-title" set:html={m.html} />
+    <p class="dr-paper">
+      {m.url ? <a href={m.url} target="_blank" rel="noopener">{m.title}</a> : m.title}
+      <span>{m.cite}{m.venue ? `. ${m.venue}` : ''}</span>
+    </p>
+    {m.card && (
+      <div class="dr-card">
+        <p class="dr-label">In the loop figure</p>
+        <div class="mcard-upd" set:html={tex(m.card.update)} />
+        {m.card.note && <p class="mcard-note" set:html={tex(m.card.note)} />}
+      </div>
+    )}
+    {m.rows.map((r) => (
+      <Fragment>
+        {m.rows.length > 1 && <p class="dr-variant" set:html={r.label} />}
+        <div class="dr-step dr-e"><p class="dr-label">E-step</p><p set:html={tex(r.e)} /></div>
+        <div class="dr-step dr-m"><p class="dr-label">M-step</p><p set:html={tex(r.m)} /></div>
+      </Fragment>
+    ))}
+    {m.boundary && <p class="dr-boundary">A boundary case. The policy update is a PPO or GRPO step toward the target that the reference-KL term implies, so the survey discusses the method beside the family rather than as a member.</p>}
+    <p class="dr-actions"><a href={`#fam-${m.fam}`} data-close>Go to the section: {FAM_NAME[m.fam]}</a></p>
+  </template>
+))}

@@ -1,0 +1,92 @@
+---
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/source-serif-4/opsz-italic.css';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import { site } from '../lib/site';
+import Icon from '../components/Icon.astro';
+import MethodTemplates from '../components/MethodTemplates.astro';
+
+export type TocItem = { id: string; title: string; short?: string };
+interface Props { toc: TocItem[] }
+const { toc } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <meta name="author" content={site.authors.map((a) => a.name).join(', ')} />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.ogDescription} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <script is:inline>
+      try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="sr-only" href="#main">Skip to content</a>
+    <header class="site-header" id="site-header">
+      <a class="brand" href="#top" aria-label="Back to the top">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="lg-e" d="M11 3H3V16H11M3 9.5H9.5" /><path class="lg-s" d="M12.5 29L19.5 3" /><path class="lg-m" d="M21 29V16L25.5 22.5L30 16V29" /></g></svg>
+        <span>{site.short}</span>
+      </a>
+      <span class="current" id="current-section"></span>
+      <span class="spacer"></span>
+      <nav aria-label="Site">
+        <a class="hide-sm" href={`${base}static/paper/gempo_survey.pdf`}>Paper</a>
+        <a class="hide-sm" href="#bibtex">Cite</a>
+        <a class="hide-sm" href={site.code} target="_blank" rel="noopener">GitHub</a>
+        <details class="toc-menu" id="toc-menu">
+          <summary aria-label="Contents"><Icon name="menu" /><span class="hide-xs">Contents</span></summary>
+          <div class="toc-panel">
+            <ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.title}</a></li>)}</ol>
+          </div>
+        </details>
+        <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Switch between light and dark">
+          <Icon name="sun" class="sun" /><Icon name="moon" class="moon" />
+        </button>
+      </nav>
+      <span class="progress" id="progress" aria-hidden="true"></span>
+    </header>
+
+    <nav class="toc" id="toc-rail" aria-label="Contents">
+      <p class="toc-title">Contents</p>
+      <ol>{toc.map((t) => <li><a href={`#${t.id}`} data-toc={t.id}>{t.short ?? t.title}</a></li>)}</ol>
+    </nav>
+
+    <div id="top"></div>
+    <slot name="hero" />
+    <main id="main" class="page">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="inner">
+        <nav aria-label="Footer"><a href={`${base}static/paper/gempo_survey.pdf`}>Paper</a><a href={site.code} target="_blank" rel="noopener">Code</a><a href="#top">Back to top</a></nav>
+      </div>
+    </footer>
+
+    <div class="drawer" id="drawer" hidden>
+      <div class="drawer-backdrop"></div>
+      <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+        <button class="icon-btn drawer-close" type="button" aria-label="Close"><Icon name="x" /></button>
+        <div class="drawer-body"></div>
+      </aside>
+    </div>
+    <MethodTemplates />
+
+    <script>
+      import '../scripts/page.ts';
+    </script>
+  </body>
+</html>

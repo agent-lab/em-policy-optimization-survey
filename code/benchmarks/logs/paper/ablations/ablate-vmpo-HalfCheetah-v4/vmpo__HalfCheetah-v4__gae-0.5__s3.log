@@ -1,0 +1,202 @@
+### python vmpo.py --env-id HalfCheetah-v4 --seed 3 --total-steps 20000000 --eval-interval 100000 --gae-lambda 0.5 --device cpu --track --wandb-project em-ablate --wandb-group ablate__vmpo__HalfCheetah-v4__gae-0.5 --run-name ablate__vmpo__HalfCheetah-v4__gae-0.5__s3 --wandb-job-type gae --wandb-tags vmpo,HalfCheetah-v4,gae
+step=  106496 === eval_return=    -6.7 (over 5 eps) ===
+step=  204800 === eval_return=   -20.0 (over 5 eps) ===
+step=  303104 === eval_return=   -54.9 (over 5 eps) ===
+step=  401408 === eval_return=   -38.9 (over 5 eps) ===
+step=  507904 === eval_return=  -117.5 (over 5 eps) ===
+step=  606208 === eval_return=   -47.3 (over 5 eps) ===
+step=  704512 === eval_return=   -59.7 (over 5 eps) ===
+step=  802816 === eval_return=   118.1 (over 5 eps) ===
+step=  901120 === eval_return=   433.3 (over 5 eps) ===
+step= 1007616 === eval_return=    30.4 (over 5 eps) ===
+step= 1105920 === eval_return=   190.2 (over 5 eps) ===
+step= 1204224 === eval_return=  -165.3 (over 5 eps) ===
+step= 1302528 === eval_return=   369.0 (over 5 eps) ===
+step= 1400832 === eval_return=   418.3 (over 5 eps) ===
+step= 1507328 === eval_return=   192.5 (over 5 eps) ===
+step= 1605632 === eval_return=   484.9 (over 5 eps) ===
+step= 1703936 === eval_return=   473.5 (over 5 eps) ===
+step= 1802240 === eval_return=   709.5 (over 5 eps) ===
+step= 1900544 === eval_return=   503.3 (over 5 eps) ===
+step= 2007040 === eval_return=   791.8 (over 5 eps) ===
+step= 2105344 === eval_return=   892.6 (over 5 eps) ===
+step= 2203648 === eval_return=   311.6 (over 5 eps) ===
+step= 2301952 === eval_return=   995.5 (over 5 eps) ===
+step= 2400256 === eval_return=   670.8 (over 5 eps) ===
+step= 2506752 === eval_return=  1059.0 (over 5 eps) ===
+step= 2605056 === eval_return=  1411.4 (over 5 eps) ===
+step= 2703360 === eval_return=  1432.4 (over 5 eps) ===
+step= 2801664 === eval_return=  1481.4 (over 5 eps) ===
+step= 2908160 === eval_return=  1497.5 (over 5 eps) ===
+step= 3006464 === eval_return=  1565.8 (over 5 eps) ===
+step= 3104768 === eval_return=  1583.3 (over 5 eps) ===
+step= 3203072 === eval_return=  1578.8 (over 5 eps) ===
+step= 3301376 === eval_return=  1595.8 (over 5 eps) ===
+step= 3407872 === eval_return=  1598.9 (over 5 eps) ===
+step= 3506176 === eval_return=  1648.6 (over 5 eps) ===
+step= 3604480 === eval_return=  1657.9 (over 5 eps) ===
+step= 3702784 === eval_return=  1667.1 (over 5 eps) ===
+step= 3801088 === eval_return=  1669.8 (over 5 eps) ===
+step= 3907584 === eval_return=  1664.6 (over 5 eps) ===
+step= 4005888 === eval_return=  1702.2 (over 5 eps) ===
+step= 4104192 === eval_return=  1700.3 (over 5 eps) ===
+step= 4202496 === eval_return=  1673.2 (over 5 eps) ===
+step= 4300800 === eval_return=  1698.6 (over 5 eps) ===
+step= 4407296 === eval_return=  1704.1 (over 5 eps) ===
+step= 4505600 === eval_return=  1693.3 (over 5 eps) ===
+step= 4603904 === eval_return=  1731.6 (over 5 eps) ===
+step= 4702208 === eval_return=  1697.2 (over 5 eps) ===
+step= 4800512 === eval_return=  1732.0 (over 5 eps) ===
+step= 4907008 === eval_return=  1730.7 (over 5 eps) ===
+step= 5005312 === eval_return=  1748.8 (over 5 eps) ===
+step= 5103616 === eval_return=  1763.8 (over 5 eps) ===
+step= 5201920 === eval_return=  1750.2 (over 5 eps) ===
+step= 5300224 === eval_return=  1749.5 (over 5 eps) ===
+step= 5406720 === eval_return=  1761.8 (over 5 eps) ===
+step= 5505024 === eval_return=  1749.4 (over 5 eps) ===
+step= 5603328 === eval_return=  1783.6 (over 5 eps) ===
+step= 5701632 === eval_return=  1752.6 (over 5 eps) ===
+step= 5808128 === eval_return=  1775.4 (over 5 eps) ===
+step= 5906432 === eval_return=  1790.1 (over 5 eps) ===
+step= 6004736 === eval_return=  1771.6 (over 5 eps) ===
+step= 6103040 === eval_return=  1780.4 (over 5 eps) ===
+step= 6201344 === eval_return=  1805.1 (over 5 eps) ===
+step= 6307840 === eval_return=  1784.1 (over 5 eps) ===
+step= 6406144 === eval_return=  1797.2 (over 5 eps) ===
+step= 6504448 === eval_return=  1789.3 (over 5 eps) ===
+step= 6602752 === eval_return=  1799.3 (over 5 eps) ===
+step= 6701056 === eval_return=  1799.8 (over 5 eps) ===
+step= 6807552 === eval_return=  1805.7 (over 5 eps) ===
+step= 6905856 === eval_return=  1793.9 (over 5 eps) ===
+step= 7004160 === eval_return=  1791.4 (over 5 eps) ===
+step= 7102464 === eval_return=  1812.3 (over 5 eps) ===
+step= 7200768 === eval_return=  1812.8 (over 5 eps) ===
+step= 7307264 === eval_return=  1824.6 (over 5 eps) ===
+step= 7405568 === eval_return=  1814.8 (over 5 eps) ===
+step= 7503872 === eval_return=  1812.7 (over 5 eps) ===
+step= 7602176 === eval_return=  1828.8 (over 5 eps) ===
+step= 7700480 === eval_return=  1810.8 (over 5 eps) ===
+step= 7806976 === eval_return=  1804.8 (over 5 eps) ===
+step= 7905280 === eval_return=  1807.5 (over 5 eps) ===
+step= 8003584 === eval_return=  1828.9 (over 5 eps) ===
+step= 8101888 === eval_return=  1798.1 (over 5 eps) ===
+step= 8200192 === eval_return=  1840.3 (over 5 eps) ===
+step= 8306688 === eval_return=  1837.0 (over 5 eps) ===
+step= 8404992 === eval_return=  1840.1 (over 5 eps) ===
+step= 8503296 === eval_return=  1850.3 (over 5 eps) ===
+step= 8601600 === eval_return=  1861.6 (over 5 eps) ===
+step= 8708096 === eval_return=  1833.7 (over 5 eps) ===
+step= 8806400 === eval_return=  1836.8 (over 5 eps) ===
+step= 8904704 === eval_return=  1832.3 (over 5 eps) ===
+step= 9003008 === eval_return=  1836.5 (over 5 eps) ===
+step= 9101312 === eval_return=  1824.3 (over 5 eps) ===
+step= 9207808 === eval_return=  1836.9 (over 5 eps) ===
+step= 9306112 === eval_return=  1836.4 (over 5 eps) ===
+step= 9404416 === eval_return=  1843.8 (over 5 eps) ===
+step= 9502720 === eval_return=  1835.6 (over 5 eps) ===
+step= 9601024 === eval_return=  1824.4 (over 5 eps) ===
+step= 9707520 === eval_return=  1839.5 (over 5 eps) ===
+step= 9805824 === eval_return=  1837.5 (over 5 eps) ===
+step= 9904128 === eval_return=  1858.7 (over 5 eps) ===
+step=10002432 === eval_return=  1841.0 (over 5 eps) ===
+step=10100736 === eval_return=  1848.2 (over 5 eps) ===
+step=10207232 === eval_return=  1860.0 (over 5 eps) ===
+step=10305536 === eval_return=  1860.4 (over 5 eps) ===
+step=10403840 === eval_return=  1860.2 (over 5 eps) ===
+step=10502144 === eval_return=  1844.5 (over 5 eps) ===
+step=10600448 === eval_return=  1860.1 (over 5 eps) ===
+step=10706944 === eval_return=  1873.6 (over 5 eps) ===
+step=10805248 === eval_return=  1877.6 (over 5 eps) ===
+step=10903552 === eval_return=  1858.3 (over 5 eps) ===
+step=11001856 === eval_return=  1859.0 (over 5 eps) ===
+step=11100160 === eval_return=  1875.1 (over 5 eps) ===
+step=11206656 === eval_return=  1866.5 (over 5 eps) ===
+step=11304960 === eval_return=  1864.8 (over 5 eps) ===
+step=11403264 === eval_return=  1875.7 (over 5 eps) ===
+step=11501568 === eval_return=  1883.7 (over 5 eps) ===
+step=11608064 === eval_return=  1880.4 (over 5 eps) ===
+step=11706368 === eval_return=  1873.3 (over 5 eps) ===
+step=11804672 === eval_return=  1846.3 (over 5 eps) ===
+step=11902976 === eval_return=  1849.1 (over 5 eps) ===
+step=12001280 === eval_return=  1879.4 (over 5 eps) ===
+step=12107776 === eval_return=  1876.8 (over 5 eps) ===
+step=12206080 === eval_return=  1874.4 (over 5 eps) ===
+step=12304384 === eval_return=  1864.6 (over 5 eps) ===
+step=12402688 === eval_return=  1874.3 (over 5 eps) ===
+step=12500992 === eval_return=  1877.7 (over 5 eps) ===
+step=12607488 === eval_return=  1888.0 (over 5 eps) ===
+step=12705792 === eval_return=  1880.1 (over 5 eps) ===
+step=12804096 === eval_return=  1867.4 (over 5 eps) ===
+step=12902400 === eval_return=  1888.4 (over 5 eps) ===
+step=13000704 === eval_return=  1902.5 (over 5 eps) ===
+step=13107200 === eval_return=  1871.1 (over 5 eps) ===
+step=13205504 === eval_return=  1889.6 (over 5 eps) ===
+step=13303808 === eval_return=  1889.3 (over 5 eps) ===
+step=13402112 === eval_return=  1884.6 (over 5 eps) ===
+step=13500416 === eval_return=  1884.5 (over 5 eps) ===
+step=13606912 === eval_return=  1893.7 (over 5 eps) ===
+step=13705216 === eval_return=  1882.8 (over 5 eps) ===
+step=13803520 === eval_return=  1878.5 (over 5 eps) ===
+step=13901824 === eval_return=  1897.1 (over 5 eps) ===
+step=14000128 === eval_return=  1866.5 (over 5 eps) ===
+step=14106624 === eval_return=  1901.9 (over 5 eps) ===
+step=14204928 === eval_return=  1885.1 (over 5 eps) ===
+step=14303232 === eval_return=  1871.1 (over 5 eps) ===
+step=14401536 === eval_return=  1878.9 (over 5 eps) ===
+step=14508032 === eval_return=  1867.4 (over 5 eps) ===
+step=14606336 === eval_return=  1875.2 (over 5 eps) ===
+step=14704640 === eval_return=  1877.8 (over 5 eps) ===
+step=14802944 === eval_return=  1885.7 (over 5 eps) ===
+step=14901248 === eval_return=  1895.4 (over 5 eps) ===
+step=15007744 === eval_return=  1876.7 (over 5 eps) ===
+step=15106048 === eval_return=  1871.9 (over 5 eps) ===
+step=15204352 === eval_return=  1899.3 (over 5 eps) ===
+step=15302656 === eval_return=  1889.4 (over 5 eps) ===
+step=15400960 === eval_return=  1885.0 (over 5 eps) ===
+step=15507456 === eval_return=  1893.1 (over 5 eps) ===
+step=15605760 === eval_return=  1888.9 (over 5 eps) ===
+step=15704064 === eval_return=  1883.4 (over 5 eps) ===
+step=15802368 === eval_return=  1905.2 (over 5 eps) ===
+step=15900672 === eval_return=  1898.3 (over 5 eps) ===
+step=16007168 === eval_return=  1885.7 (over 5 eps) ===
+step=16105472 === eval_return=  1900.3 (over 5 eps) ===
+step=16203776 === eval_return=  1866.7 (over 5 eps) ===
+step=16302080 === eval_return=  1895.0 (over 5 eps) ===
+step=16400384 === eval_return=  1889.8 (over 5 eps) ===
+step=16506880 === eval_return=  1893.3 (over 5 eps) ===
+step=16605184 === eval_return=  1914.2 (over 5 eps) ===
+step=16703488 === eval_return=  1881.1 (over 5 eps) ===
+step=16801792 === eval_return=  1893.9 (over 5 eps) ===
+step=16900096 === eval_return=  1899.0 (over 5 eps) ===
+step=17006592 === eval_return=  1891.9 (over 5 eps) ===
+step=17104896 === eval_return=  1899.3 (over 5 eps) ===
+step=17203200 === eval_return=  1900.0 (over 5 eps) ===
+step=17301504 === eval_return=  1898.8 (over 5 eps) ===
+step=17408000 === eval_return=  1920.8 (over 5 eps) ===
+step=17506304 === eval_return=  1905.1 (over 5 eps) ===
+step=17604608 === eval_return=  1905.9 (over 5 eps) ===
+step=17702912 === eval_return=  1898.6 (over 5 eps) ===
+step=17801216 === eval_return=  1904.9 (over 5 eps) ===
+step=17907712 === eval_return=  1890.0 (over 5 eps) ===
+step=18006016 === eval_return=  1898.8 (over 5 eps) ===
+step=18104320 === eval_return=  1900.1 (over 5 eps) ===
+step=18202624 === eval_return=  1884.6 (over 5 eps) ===
+step=18300928 === eval_return=  1914.2 (over 5 eps) ===
+step=18407424 === eval_return=  1890.5 (over 5 eps) ===
+step=18505728 === eval_return=  1915.5 (over 5 eps) ===
+step=18604032 === eval_return=  1922.5 (over 5 eps) ===
+step=18702336 === eval_return=  1906.2 (over 5 eps) ===
+step=18800640 === eval_return=  1910.9 (over 5 eps) ===
+step=18907136 === eval_return=  1890.8 (over 5 eps) ===
+step=19005440 === eval_return=  1882.1 (over 5 eps) ===
+step=19103744 === eval_return=  1890.8 (over 5 eps) ===
+step=19202048 === eval_return=  1899.0 (over 5 eps) ===
+step=19300352 === eval_return=  1887.0 (over 5 eps) ===
+step=19406848 === eval_return=  1910.6 (over 5 eps) ===
+step=19505152 === eval_return=  1898.0 (over 5 eps) ===
+step=19603456 === eval_return=  1916.4 (over 5 eps) ===
+step=19701760 === eval_return=  1899.1 (over 5 eps) ===
+step=19800064 === eval_return=  1889.3 (over 5 eps) ===
+step=19906560 === eval_return=  1908.1 (over 5 eps) ===
+step=20004864 === eval_return=  1910.4 (over 5 eps) ===
+### exit=0

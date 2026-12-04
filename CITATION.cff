@@ -1,0 +1,113 @@
+# Citation metadata for this repository (https://citation-file-format.github.io).
+# GitHub reads it for the "Cite this repository" button; Zenodo reads it on release.
+#
+# On acceptance: drop `status: submitted` under preferred-citation and add the
+# OpenReview `url` (and volume/month if TMLR assigns them). On a tagged release,
+# add `version` and `date-released`. Add each author's `orcid` when known.
+
+cff-version: 1.2.0
+message: "If you use the survey, the code or the results, please cite the paper below."
+type: software
+title: "A Survey of Expectation-Maximization Methods for Policy Optimization in Deep Reinforcement Learning"
+abstract: >-
+  Policy optimization is a central problem in reinforcement learning (RL) for which
+  many approaches have been developed to address convergence, stability, and sample
+  efficiency. Expectation-Maximization (EM) brings a probabilistic perspective on
+  policy optimization, viewing it as maximum-likelihood estimation in a latent-variable
+  model, spanning continuous control and robotics, offline RL, preference-based
+  alignment of large language models, self-training with verifiable rewards, learning
+  in world models, diffusion and flow-matching models. In this view, optimality is
+  introduced as observed evidence. Policy optimization is accomplished by inferring
+  which actions are most likely conditioned on achieving future returns. We survey and
+  unify EM-based methods for policy optimization in deep RL through a framework that we
+  term materialize-then-project. In the canonical E-step, a non-parametric target policy
+  is materialized by reweighting an anchor policy by exponentiated advantages. In the
+  M-step, a parametric policy is projected onto that target through weighted
+  maximum-likelihood estimation. We organize the surveyed literature according to
+  modifications that methods make to the canonical EM loop's E-step or M-step. In
+  addition, we consolidate the practical implementation techniques, including
+  temperature adaptation, advantage estimation and filtering, and trust-region
+  constraints. Finally, we empirically examine a subset of these techniques and provide
+  diagnostics, code-level optimizations, and reproducible implementations.
+authors:
+  - given-names: Adrian Mircea
+    family-names: Nenu
+    affiliation: The University of Manchester
+  - given-names: Satya Prakash
+    family-names: Dash
+    affiliation: The University of Manchester
+  - given-names: Victor M.
+    family-names: Yeom-Song
+    affiliation: Aalto University
+  - given-names: Yingxiao
+    family-names: Huo
+    affiliation: The University of Manchester
+  - given-names: Beining
+    family-names: Zhang
+    affiliation: The University of Manchester
+  - given-names: Yihe
+    family-names: Zhou
+    affiliation: The University of Manchester
+  - given-names: Hossein
+    family-names: Abdi
+    affiliation: The University of Manchester
+  - given-names: Brendan
+    family-names: Bennett
+    affiliation: The University of Manchester
+  - given-names: Samuel
+    family-names: Kaski
+    affiliation: The University of Manchester; Aalto University
+  - given-names: Mingfei
+    family-names: Sun
+    affiliation: The University of Manchester
+repository-code: "https://github.com/agent-lab/em-policy-optimization-survey"
+url: "https://agent-lab.github.io/em-policy-optimization-survey/"
+keywords:
+  - expectation-maximization
+  - policy optimization
+  - reinforcement learning
+  - offline reinforcement learning
+  - LLM alignment
+  - RLHF
+  - MPO
+  - V-MPO
+  - AWR
+  - diffusion policies
+  - survey
+preferred-citation:
+  type: article
+  title: "A Survey of Expectation-Maximization Methods for Policy Optimization in Deep Reinforcement Learning"
+  journal: "Transactions on Machine Learning Research"
+  year: 2026
+  status: submitted
+  authors:
+    - given-names: Adrian Mircea
+      family-names: Nenu
+      affiliation: The University of Manchester
+    - given-names: Satya Prakash
+      family-names: Dash
+      affiliation: The University of Manchester
+    - given-names: Victor M.
+      family-names: Yeom-Song
+      affiliation: Aalto University
+    - given-names: Yingxiao
+      family-names: Huo
+      affiliation: The University of Manchester
+    - given-names: Beining
+      family-names: Zhang
+      affiliation: The University of Manchester
+    - given-names: Yihe
+      family-names: Zhou
+      affiliation: The University of Manchester
+    - given-names: Hossein
+      family-names: Abdi
+      affiliation: The University of Manchester
+    - given-names: Brendan
+      family-names: Bennett
+      affiliation: The University of Manchester
+    - given-names: Samuel
+      family-names: Kaski
+      affiliation: The University of Manchester; Aalto University
+    - given-names: Mingfei
+      family-names: Sun
+      affiliation: The University of Manchester

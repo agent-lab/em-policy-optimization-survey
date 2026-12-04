@@ -1,0 +1,6 @@
+---
+// An HTML string with TeX math in \( \) and \[ \], rendered with KaTeX at build time.
+import { tex } from '../lib/math';
+interface Props { html: string }
+---
+<Fragment set:html={tex(Astro.props.html)} />

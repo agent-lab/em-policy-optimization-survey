@@ -1,0 +1,42 @@
+---
+import { site } from '../lib/site';
+import Icon from './Icon.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const resolve = (href: string) => (/^(https?:|#|mailto:)/.test(href) ? href : base + href);
+const external = (href: string) => /^https?:/.test(href);
+---
+<header class="hero">
+  <div class="hero-inner">
+    <h1>{site.title}</h1>
+    <p class="dek" set:html={site.dek} />
+    <div class="byline">
+      <div class="authors">
+        <h2>Authors</h2>
+        {site.authors.map((a, i) => (
+          <Fragment><span><a href={a.url} target="_blank" rel="noopener">{a.name}</a><sup>{a.affiliations.join(',')}</sup>{i < site.authors.length - 1 ? ',' : ''}</span>{' '}</Fragment>
+        ))}
+      </div>
+      <div class="affil">
+        <h2>Affiliations</h2>
+        {site.affiliations.map((af, i) => <div><sup>{i + 1}</sup>&#8202;{af}</div>)}
+        <div class="lab">
+          {site.labs.map((l, i) => (
+            <Fragment>{i > 0 && ' and the '}<a href={l.url} target="_blank" rel="noopener">{l.name}</a></Fragment>
+          ))}
+        </div>
+      </div>
+    </div>
+    <nav class="links" aria-label="Paper links">
+      {site.links.map((l) =>
+        l.href ? (
+          <a class:list={['btn', { primary: l.primary }]} href={resolve(l.href)} title={l.title}
+            target={external(l.href) ? '_blank' : undefined} rel={external(l.href) ? 'noopener' : undefined}>
+            {l.icon && <Icon name={l.icon} />}{l.label}{l.note && <span class="note">{l.note}</span>}
+          </a>
+        ) : (
+          <span class="btn soon" title={l.title}>{l.label}{l.note && <span class="note">{l.note}</span>}</span>
+        ),
+      )}
+    </nav>
+  </div>
+</header>

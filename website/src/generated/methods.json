@@ -1,0 +1,1542 @@
+{
+ "methods": [
+  {
+   "id": "RWR",
+   "name": "RWR",
+   "html": "RWR",
+   "y": 2007,
+   "fam": "canon",
+   "cite": "Peters & Schaal, 2007",
+   "url": "https://doi.org/10.1145/1273496.1273590",
+   "title": "Reinforcement Learning by Reward-Weighted Regression for Operational Space Control",
+   "venue": "Proceedings of the 24th International Conference on Machine Learning (ICML)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "RWR",
+     "e": "\\(q^\\star(a\\mid s)\\propto\\mu(a\\mid s)\\,e^{r(s,a)/\\alpha}\\) — immediate-reward tilt of the sampling policy; \\(\\alpha\\) re-estimated every iteration as the reweighted mean cost.",
+     "m": "\\(\\pi_{k+1}=\\arg\\max_\\pi\\mathbb{E}_{s\\sim d^{\\mu},\\,a\\sim\\mu}\\big[e^{r/\\alpha}\\log\\pi(a\\mid s)\\big]\\) — forward-KL weighted MLE (reward-weighted regression)."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{anch}{\\pi_k}\\,\\class{tilt}{e^{r(s,a)/\\alpha_k}}\\)",
+    "note": "immediate reward"
+   }
+  },
+  {
+   "id": "PoWER",
+   "name": "PoWER",
+   "html": "PoWER",
+   "y": 2008,
+   "fam": "canon",
+   "cite": "Kober & Peters, 2008",
+   "url": "https://papers.nips.cc/paper_files/paper/2008/hash/7647966b7343c29048673252e490f736-Abstract.html",
+   "title": "Policy Search for Motor Primitives in Robotics",
+   "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "PoWER",
+     "e": "\\(q^\\star(\\tau)\\propto p_\\theta(\\tau)\\,R(\\tau)\\) — return-weighted (improper) trajectory distribution; exploration by Gaussian perturbation \\(\\xi_t\\) of the motor-primitive parameters.",
+     "m": "\\(\\theta_{k+1}=\\theta_k+\\langle\\sum_t\\xi_t\\,Q^\\pi\\rangle_{w(\\tau)}/Z\\) — closed-form KL match to \\(q^\\star\\); importance-weighted reuse of past rollouts, small weights discarded."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{anch}{p_\\theta(\\tau)}\\,\\class{tilt}{R(\\tau)}\\), episodic return",
+    "note": "parameter noise"
+   }
+  },
+  {
+   "id": "LAWER",
+   "name": "LAWER",
+   "html": "LAWER",
+   "y": 2008,
+   "fam": "canon",
+   "cite": "Neumann & Peters, 2008",
+   "url": "https://proceedings.neurips.cc/paper/2008/hash/f79921bbae40a577928b76d2fc3edc2a-Abstract.html",
+   "title": "Fitted Q-iteration by Advantage Weighted Regression",
+   "venue": "Advances in Neural Information Processing Systems 21 (NeurIPS)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "LAWER",
+     "e": "\\(q^\\star(a\\mid s)\\propto e^{\\bar A(s,a)/\\alpha'}\\) on the stored state-action pairs — soft-greedy tilt by the locally standardized advantage of a fitted \\(Q\\) (LAWER’s standardized advantage).",
+     "m": "Advantage-weighted regression of \\(\\hat V\\) in place of FQI’s greedy maximization over continuous actions; the Gaussian policy is then fit with the same advantage weights, as in RWR."
+    }
+   ],
+   "card": {
+    "update": "\\(\\pi\\propto\\class{tilt}{e^{\\bar A/\\alpha'}}\\), \\(\\bar A\\) standardized",
+    "note": "learned \\(Q\\), FQI"
+   }
+  },
+  {
+   "id": "REPS",
+   "name": "REPS",
+   "html": "REPS",
+   "y": 2010,
+   "fam": "canon",
+   "cite": "Peters et al., 2010",
+   "url": "https://ojs.aaai.org/index.php/AAAI/article/view/7727",
+   "title": "Relative Entropy Policy Search",
+   "venue": "Proceedings of the 24th AAAI Conference on Artificial Intelligence (AAAI)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "REPS",
+     "e": "\\(q^\\star(s,a)\\propto \\mu(s,a)\\,e^{A_V(s,a)/\\alpha}\\), \\(A_V=r+\\mathbb{E}_{s'}[V(s')]-V(s)\\) — Bellman-error tilt of the data under a joint KL bound and a feature-matched stationarity constraint; \\(\\alpha\\) and \\(\\omega\\) from the convex dual.",
+     "m": "\\(\\pi_{k+1}(a\\mid s)\\propto\\pi_k(a\\mid s)\\,e^{A_V(s,a)/\\alpha}\\) — closed-form per-state normalization (on-policy data)."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{anch}{\\mu(s,a)}\\,\\class{tilt}{e^{A_V/\\alpha}}\\)",
+    "note": "Bellman error, linear \\(V\\)"
+   }
+  },
+  {
+   "id": "RAML",
+   "name": "RAML",
+   "html": "RAML",
+   "y": 2016,
+   "fam": "exact",
+   "cite": "Norouzi et al., 2016",
+   "url": "https://proceedings.neurips.cc/paper/2016/hash/2f885d0fbe2e131bfc9d98363e55d1d4-Abstract.html",
+   "title": "Reward Augmented Maximum Likelihood for Neural Structured Prediction",
+   "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "RAML",
+     "e": "\\(q(y\\mid \\ygt)=\\tfrac{1}{Z(\\ygt)}\\,e^{r(y,\\ygt)/\\alpha}\\) — label-built target at fixed \\(\\alpha\\), independent of the policy.",
+     "m": "\\(\\min_\\theta D_{\\mathrm{KL}}(q\\,\\|\\,p_\\theta)\\) — MLE on samples drawn from \\(q\\) around \\(\\ygt\\); plain MLE on \\(\\ygt\\) as \\(\\alpha\\to0\\)."
+    }
+   ],
+   "card": {
+    "update": "\\(q(y\\mid \\ygt)\\propto\\class{tilt}{e^{r(y,\\ygt)/\\alpha}}\\)",
+    "note": "label-built, fixed target"
+   }
+  },
+  {
+   "id": "AC-REPS",
+   "name": "AC-REPS",
+   "html": "AC-REPS",
+   "y": 2016,
+   "fam": "canon",
+   "cite": "Wirth et al., 2016",
+   "url": "https://doi.org/10.1609/aaai.v30i1.10269",
+   "title": "Model-Free Preference-Based Reinforcement Learning",
+   "venue": "Proceedings of the 30th AAAI Conference on Artificial Intelligence (AAAI)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "AC-REPS",
+     "e": "\\(q^\\star(s,a)\\propto \\mu(s,a)\\,e^{(Q(s,a)-V(s))/\\alpha}\\) — REPS bound with a learned-critic advantage; the reward inferred from pairwise trajectory preferences.",
+     "m": "\\(\\max_\\theta\\sum_i e^{(Q(s_i,a_i)-V(s_i))/\\alpha}\\log\\pi_\\theta(a_i\\mid s_i)\\) — weighted-ML fit of the parametric policy (a weighted sparse-GP in the original)."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{tilt}{e^{A/\\alpha}}\\), \\(A\\) from a learned critic",
+    "note": "preference reward"
+   }
+  },
+  {
+   "id": "MPO",
+   "name": "MPO",
+   "html": "MPO",
+   "y": 2018,
+   "fam": "canon",
+   "cite": "Abdolmaleki et al., 2018",
+   "url": "https://openreview.net/forum?id=S1ANxQW0b",
+   "title": "Maximum a Posteriori Policy Optimisation",
+   "venue": "International Conference on Learning Representations (ICLR)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "MPO",
+     "e": "\\(q^\\star(a\\mid s)\\propto\\pi_k(a\\mid s)\\,e^{Q^{\\pi_k}(s,a)/\\alpha}\\) — Retrace-estimated off-policy critic; \\(\\alpha\\) from the dual of a KL budget \\(\\varepsilon_E\\) (MPO’s temperature dual), over sampled actions.",
+     "m": "\\(\\min_\\theta D_{\\mathrm{KL}}(q^\\star\\,\\|\\,\\pi_\\theta)\\) s.t. \\(D_{\\mathrm{KL}}(\\pi_k\\,\\|\\,\\pi_\\theta)\\lt \\varepsilon_M\\) — weighted MLE under a trust region, a per-iteration MAP estimate."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{anch}{\\pi_k}\\,\\class{tilt}{e^{Q^{\\pi_k}/\\alpha}}\\), \\(\\alpha\\) from a KL dual",
+    "note": "Retrace critic"
+   }
+  },
+  {
+   "id": "Decoupled MPO",
+   "name": "Decoupled MPO",
+   "html": "Decoupled MPO",
+   "y": 2018,
+   "fam": "canon",
+   "cite": "Abdolmaleki et al., 2018",
+   "url": "https://arxiv.org/abs/1812.02256",
+   "title": "Relative Entropy Regularized Policy Iteration",
+   "venue": "arXiv:1812.02256",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "Decoupled MPO",
+     "e": "\\(q^\\star\\propto\\pi_k\\,e^{Q/\\alpha}\\) — MPO’s tilt as the local improvement step of a modular policy-evaluation / <em>E-step</em> / <em>M-step</em> scheme.",
+     "m": "\\(\\min_\\theta D_{\\mathrm{KL}}(q^\\star\\,\\|\\,\\pi_\\theta)\\) s.t. \\(D_{\\mathrm{KL}}^{m}\\le\\varepsilon_m\\), \\(D_{\\mathrm{KL}}^{\\Sigma}\\le\\varepsilon_\\Sigma\\) — separate mean and covariance budgets with their own dual variables."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{anch}{\\pi_k}\\,\\class{tilt}{e^{Q^{\\pi_k}/\\alpha}}\\)",
+    "note": "non-Gaussian"
+   }
+  },
+  {
+   "id": "MARWIL",
+   "name": "MARWIL",
+   "html": "MARWIL",
+   "y": 2018,
+   "fam": "canon",
+   "cite": "Wang et al., 2018",
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2018/hash/4aec1b3435c52abbdf8334ea0e7141e0-Abstract.html",
+   "title": "Exponentially Weighted Imitation Learning for Batched Historical Data",
+   "venue": "Advances in Neural Information Processing Systems 31 (NeurIPS)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "MARWIL",
+     "e": "\\(q^\\star(a\\mid s)\\propto\\mu(a\\mid s)\\,e^{A^\\mu(s,a)/\\alpha}\\), \\(A^\\mu\\) a single-path return minus a learned value, normalized by a moving average of its magnitude — tilt of an unknown behavior policy, uniformly as good as \\(\\mu\\).",
+     "m": "\\(\\max_\\theta\\mathbb{E}_{(s,a)\\sim\\mathcal{D}}\\big[e^{A^\\mu/\\alpha}\\log\\pi_\\theta(a\\mid s)\\big]\\) — weighted MLE without behavior probabilities or importance sampling; the improvement of the fitted \\(\\pi_\\theta\\) is lower-bounded (the theory appendix)."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{anch}{\\mu}\\,\\class{tilt}{e^{A^\\mu/\\alpha}}\\)",
+    "note": "normalized \\(A\\)"
+   }
+  },
+  {
+   "id": "SAC",
+   "name": "SAC",
+   "html": "SAC",
+   "y": 2018,
+   "fam": "nonw",
+   "cite": "Haarnoja et al., 2018",
+   "url": "https://proceedings.mlr.press/v80/haarnoja18b.html",
+   "title": "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor",
+   "venue": "Proceedings of the 35th International Conference on Machine Learning (ICML)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "SAC",
+     "e": "\\(q^\\star(a\\mid s)\\propto e^{Q^{\\pi_k}_{\\mathrm{soft}}(s,a)/\\alpha}\\) — Boltzmann distribution of the soft action value, with no factor of \\(\\pi_k\\); \\(\\alpha\\) fixed or adjusted by a dual toward a target entropy.",
+     "m": "\\(\\min_\\theta\\mathbb{E}_s\\big[D_{\\mathrm{KL}}(\\pi_\\theta(\\cdot\\mid s)\\,\\|\\,q^\\star(\\cdot\\mid s))\\big]\\) — reverse KL by reparameterized stochastic gradients, needing no samples of the target."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{proj}{\\min_\\theta D_{\\mathrm{KL}}(\\pi_\\theta\\,\\|\\,e^{Q_{\\mathrm{soft}}/\\alpha}/Z)}\\)",
+    "note": "soft values, no \\(\\pi_k\\) factor"
+   }
+  },
+  {
+   "id": "AWR",
+   "name": "AWR",
+   "html": "AWR",
+   "y": 2019,
+   "fam": "canon",
+   "cite": "Peng et al., 2019",
+   "url": "https://arxiv.org/abs/1910.00177",
+   "title": "Advantage-Weighted Regression: Simple and Scalable Off-Policy Reinforcement Learning",
+   "venue": "arXiv:1910.00177",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "AWR",
+     "e": "\\(q^\\star(a\\mid s)\\propto\\mu_k(a\\mid s)\\,e^{A^{\\mu_k}(s,a)/\\alpha}\\) — replay-mixture tilt; TD(\\(\\lambda\\)) advantage against a buffer-fit value baseline.",
+     "m": "\\(\\max_\\theta\\mathbb{E}_{\\mathcal{D}}\\big[e^{A/\\alpha}\\log\\pi_\\theta(a\\mid s)\\big]\\) — weighted MLE; one value and one policy regression per iteration."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{anch}{\\mu_k}\\,\\class{tilt}{e^{A^{\\mu_k}/\\alpha}}\\)",
+    "note": "return minus learned \\(V\\)"
+   }
+  },
+  {
+   "id": "VIREL",
+   "name": "VIREL",
+   "html": "VIREL",
+   "y": 2019,
+   "fam": "nonw",
+   "cite": "Fellows et al., 2019",
+   "url": "https://proceedings.neurips.cc/paper/2019/hash/582967e09f1b30ca2539968da0a174fa-Abstract.html",
+   "title": "VIREL: A Variational Inference Framework for Reinforcement Learning",
+   "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "VIREL",
+     "e": "\\(p_\\omega(a\\mid s)\\propto e^{\\hat Q_\\omega(s,a)/\\alpha_\\omega}\\), \\(\\alpha_\\omega\\propto\\lVert \\mathcal{T}^{\\pi_\\omega}\\hat Q_\\omega-\\hat Q_\\omega\\rVert_2^2\\) — residual-coupled temperature, supplied by policy evaluation (VIREL’s own “M-step”).",
+     "m": "\\(\\min_\\theta D_{\\mathrm{KL}}(\\pi_\\theta\\,\\|\\,p_\\omega)\\) — mode-seeking reverse KL by entropy-regularized policy gradient, scaled by \\(\\alpha_\\omega\\) (VIREL’s own “E-step”)."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{proj}{\\min_\\theta D_{\\mathrm{KL}}(\\pi_\\theta\\,\\|\\,p_\\omega)}\\)",
+    "note": "\\(\\alpha_\\omega=\\) Bellman residual"
+   }
+  },
+  {
+   "id": "SPU",
+   "name": "SPU",
+   "html": "SPU",
+   "y": 2019,
+   "fam": "nonw",
+   "cite": "Vuong et al., 2019",
+   "url": "https://arxiv.org/abs/1805.11706",
+   "title": "Supervised Policy Update for Deep Reinforcement Learning",
+   "venue": "International Conference on Learning Representations (ICLR)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "SPU",
+     "e": "\\(q^\\star(a\\mid s)\\propto\\pi_k(a\\mid s)\\,e^{A^{\\pi_k}(s,a)/\\alpha}\\) — \\(\\alpha\\) a fixed, tuned hyperparameter, the multiplier of an aggregated KL trust region in the derivation.",
+     "m": "\\(\\min_\\theta\\tfrac1N\\sum_i \\mathbf{1}\\big[D_{\\mathrm{KL}}(\\pi_\\theta(\\cdot\\mid s_i)\\,\\|\\,\\pi_k(\\cdot\\mid s_i))\\le\\varepsilon_s\\big]\\,D_{\\mathrm{KL}}\\big(\\pi_\\theta(\\cdot\\mid s_i)\\,\\|\\,q^\\star(\\cdot\\mid s_i)\\big)\\) — reverse-KL supervised regression, dropping states over the per-state budget \\(\\varepsilon_s\\)."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{proj}{\\min_\\theta D_{\\mathrm{KL}}(\\pi_\\theta\\,\\|\\,q^\\star)}\\)",
+    "note": "supervised regression"
+   }
+  },
+  {
+   "id": "V-MPO",
+   "name": "V-MPO",
+   "html": "V-MPO",
+   "y": 2020,
+   "fam": "canon",
+   "cite": "Song et al., 2020",
+   "url": "https://openreview.net/forum?id=SylOlp4FvH",
+   "title": "V-MPO: On-Policy Maximum a Posteriori Policy Optimization for Discrete and Continuous Control",
+   "venue": "International Conference on Learning Representations (ICLR)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "V-MPO",
+     "e": "\\(q^\\star\\propto\\pi_k\\,e^{A/\\alpha}\\) on the top-half-advantage set — \\(n\\)-step advantages against a learned state-value baseline; \\(\\alpha\\) from the top-half dual.",
+     "m": "\\(\\min_\\theta-\\sum_iw_i\\log\\pi_\\theta(a_i\\mid s_i)\\), \\(w_i=e^{A_i/\\alpha}/\\sum_j e^{A_j/\\alpha}\\), s.t. \\(D_{\\mathrm{KL}}(\\pi_k\\,\\|\\,\\pi_\\theta)\\le\\varepsilon_M\\) — stop-gradient dual (V-MPO’s stop-gradient dual), evaluated on the full batch."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{anch}{\\pi_k}\\,\\class{tilt}{e^{A/\\alpha}}\\), \\(n\\)-step \\(A\\)",
+    "note": "top half of batch"
+   }
+  },
+  {
+   "id": "MCTS-RPO",
+   "name": "MCTS-RPO",
+   "html": "MCTS-RPO",
+   "y": 2020,
+   "fam": "exact",
+   "cite": "Grill et al., 2020",
+   "url": "https://proceedings.mlr.press/v119/grill20a.html",
+   "title": "Monte-Carlo Tree Search as Regularized Policy Optimization",
+   "venue": "Proceedings of the 37th International Conference on Machine Learning (ICML)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "MCTS-RPO",
+     "e": "\\(\\bar q(a\\mid s)=\\alpha_N\\,\\pi_k(a\\mid s)/(\\nu-Q(s,a))\\) — reversed-argument KL toward the network prior; \\(\\alpha_N\\) decays with the simulation budget, replacing the PUCT visit counts, which approach \\(\\bar q\\) asymptotically.",
+     "m": "\\(\\min_\\theta D_{\\mathrm{KL}}(\\bar q\\,\\|\\,\\pi_\\theta)\\) — distillation of the closed-form target in place of visit-count targets."
+    }
+   ],
+   "card": {
+    "update": "\\(\\bar q=\\class{anch}{\\pi_k}\\cdot\\class{tilt}{\\alpha_N/(\\nu-Q)}\\)",
+    "note": "visit-count \\(\\alpha_N\\)"
+   }
+  },
+  {
+   "id": "CRR",
+   "name": "CRR",
+   "html": "CRR",
+   "y": 2020,
+   "fam": "exact",
+   "cite": "Wang et al., 2020",
+   "url": "https://proceedings.neurips.cc/paper/2020/hash/588cb956d6bbe67078f29f8de420a13d-Abstract.html",
+   "title": "Critic Regularized Regression",
+   "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "CRR",
+     "e": "\\(q^\\star\\propto\\mu\\,e^{A/\\alpha}\\) or \\(q^\\star\\propto\\mu\\,\\mathbf{1}[A\\gt 0]\\) — dataset-anchored tilt; \\(A\\) from a distributional critic against an \\(N\\)-sample baseline, the advantage of the current policy. Placed here by the binary weight, as the exponential one is the update of AWAC and IQL.",
+     "m": "\\(\\max_\\theta\\mathbb{E}_{(s,a)\\sim\\mathcal{D}}[h(A)\\log\\pi_\\theta(a\\mid s)]\\) — weighted MLE on buffer actions; the binary \\(h\\) reduces to cloning the positive-advantage subset."
+    }
+   ],
+   "card": {
+    "update": "\\(q^\\star\\propto\\class{anch}{\\mu}\\,\\class{tilt}{\\mathbf{1}[A\\gt 0]}\\)",
+    "note": "sign-gate variant"
+   }
+  },
+  {
+   "id": "AWAC",
+   "name": "AWAC",
+   "html": "AWAC",
+   "y": 2020,
+   "fam": "canon",
+   "cite": "Nair et al., 2020",
+   "url": "https://arxiv.org/abs/2006.09359",
+   "title": "AWAC: Accelerating Online Reinforcement Learning with Offline Datasets",
+   "venue": "arXiv:2006.09359",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "AWAC",
+     "e": "\\(q^\\star\\propto\\mu\\,e^{A^{\\pi_k}/\\alpha}\\) at fixed \\(\\alpha\\) — advantage from an off-policy TD-learned critic; no estimated behavior policy.",
+     "m": "\\(\\max_\\theta\\mathbb{E}_{(s,a)\\sim\\mathcal{D}}\\big[e^{A^{\\pi_k}/\\alpha}\\log\\pi_\\theta(a\\mid s)\\big]\\) — weighted MLE, implicitly constrained to the data; offline pre-training, online fine-tuning."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{anch}{\\mu}\\,\\class{tilt}{e^{A^{\\pi_k}/\\alpha}}\\)",
+    "note": "TD critic, fixed \\(\\alpha\\)"
+   }
+  },
+  {
+   "id": "RHPO",
+   "name": "RHPO",
+   "html": "RHPO",
+   "y": 2020,
+   "fam": "canon",
+   "cite": "Wulfmeier et al., 2020",
+   "url": "https://www.roboticsproceedings.org/rss16/p054.html",
+   "title": "Compositional Transfer in Hierarchical Reinforcement Learning",
+   "venue": "Proceedings of Robotics: Science and Systems (RSS)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "RHPO",
+     "e": "\\(q_{k+1}(a\\mid s,i)\\propto\\pi_k(a\\mid s,i)\\,e^{\\hat Q(s,a,i)/\\alpha}\\), \\(\\pi_\\theta=\\sum_o\\pi_H(o\\mid s)\\,\\pi_L(a\\mid s,o)\\) — per-task Q tilt of a mixture-of-experts policy on shared off-policy data.",
+     "m": "\\(\\min_\\theta D_{\\mathrm{KL}}(q_{k+1}\\,\\|\\,\\pi_\\theta)\\) s.t. separate budgets on the gating KL and on the component-averaged low-level means and covariances — decoupled hierarchical trust region."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{anch}{\\pi_k(a\\mid s,i)}\\,\\class{tilt}{e^{\\hat Q(s,a,i)/\\alpha}}\\)",
+    "note": "per task \\(i\\)"
+   }
+  },
+  {
+   "id": "MO-MPO",
+   "name": "MO-MPO",
+   "html": "MO-MPO",
+   "y": 2020,
+   "fam": "canon",
+   "cite": "Abdolmaleki et al., 2020",
+   "url": "https://proceedings.mlr.press/v119/abdolmaleki20a.html",
+   "title": "A Distributional View on Multi-Objective Policy Optimization",
+   "venue": "Proceedings of the 37th International Conference on Machine Learning (ICML)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "MO-MPO",
+     "e": "\\(q^{(j)}\\propto\\pi\\,e^{Q_j/\\alpha_j}\\), one per objective \\(j\\) — per-objective duals against KL budgets \\(\\varepsilon_j\\), whose relative magnitudes encode preferences.",
+     "m": "\\(\\min_\\theta\\sum_j D_{\\mathrm{KL}}(q^{(j)}\\,\\|\\,\\pi_\\theta)\\) s.t. a trust region — one policy distilled from all per-objective targets."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{anch}{\\pi_k}\\,\\class{tilt}{e^{Q_j/\\alpha_j}}\\) per objective \\(j\\)",
+    "note": ""
+   }
+  },
+  {
+   "id": "MO-V-MPO",
+   "name": "MO-V-MPO",
+   "html": "MO-V-MPO",
+   "y": 2020,
+   "fam": "canon",
+   "cite": "Abdolmaleki et al., 2020",
+   "url": "https://proceedings.mlr.press/v119/abdolmaleki20a.html",
+   "title": "A Distributional View on Multi-Objective Policy Optimization",
+   "venue": "Proceedings of the 37th International Conference on Machine Learning (ICML)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "MO-V-MPO",
+     "e": "\\(q^{(j)}\\propto\\pi\\,e^{A_j/\\alpha_j}\\) — per-objective \\(n\\)-step advantages against learned baselines, with per-objective KL constraints.",
+     "m": "\\(\\min_\\theta\\sum_j D_{\\mathrm{KL}}(q^{(j)}\\,\\|\\,\\pi_\\theta)\\) — V-MPO’s forward-KL distillation of the per-objective targets."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{anch}{\\pi_k}\\,\\class{tilt}{e^{Q_j/\\alpha_j}}\\) per objective \\(j\\)",
+    "note": ""
+   }
+  },
+  {
+   "id": "Muesli",
+   "name": "Muesli",
+   "html": "Muesli",
+   "y": 2021,
+   "fam": "nonw",
+   "cite": "Hessel et al., 2021",
+   "url": "https://proceedings.mlr.press/v139/hessel21a.html",
+   "title": "Muesli: Combining Improvements in Policy Optimization",
+   "venue": "Proceedings of the 38th International Conference on Machine Learning (ICML)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "Muesli",
+     "e": "\\(\\pi_{\\mathrm{CMPO}}(a\\mid s)\\propto\\pi_{\\mathrm{prior}}(a\\mid s)\\,e^{\\mathrm{clip}(A,-\\varepsilon_{\\mathrm{clip}},\\varepsilon_{\\mathrm{clip}})}\\) — one-step model-look-ahead advantage, standardized by a running deviation estimate; worst-case \\(D_{\\mathrm{TV}}\\) to the prior is \\(\\tanh(\\varepsilon_{\\mathrm{clip}}/2)\\).",
+     "m": "\\(\\mathcal{L}_{\\mathrm{PG+CMPO}}=-\\mathbb{E}_{a\\sim\\pi}[A(s,a)]+\\lambda\\,\\mathrm{KL}(\\pi_{\\mathrm{CMPO}}\\,\\|\\,\\pi)\\) — forward-KL distillation plus a clipped-importance policy-gradient term."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{proj}{-\\mathbb{E}_{\\pi}[A]+\\lambda\\,\\mathrm{KL}(\\pi_{\\mathrm{CMPO}}\\,\\|\\,\\pi)}\\)",
+    "note": "clipped CMPO target"
+   }
+  },
+  {
+   "id": "ICQ",
+   "name": "ICQ",
+   "html": "ICQ",
+   "y": 2021,
+   "fam": "canon",
+   "cite": "Yang et al., 2021",
+   "url": "https://arxiv.org/abs/2106.03400",
+   "title": "Believe What You See: Implicit Constraint Approach for Offline Multi-Agent Reinforcement Learning",
+   "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "ICQ",
+     "e": "\\(w(s,a)=\\tfrac{1}{Z(s)}\\,e^{Q(s,a)/\\alpha}\\), \\(Z(s)\\) over in-sample actions — the reweighting forms the next-state value in the Bellman target.",
+     "m": "\\(\\max_\\theta\\mathbb{E}_{(s,a)\\sim\\mathcal{D}}\\big[\\tfrac{1}{Z(s)}e^{Q/\\alpha}\\log\\pi_\\theta(a\\mid s)\\big]\\) — per-agent, with mixer-network value-decomposition weights inside the exponent, in the multi-agent case."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{anch}{\\mu}\\,\\class{tilt}{e^{Q/\\alpha}}/Z(s)\\)",
+    "note": "in-sample, multi-agent"
+   }
+  },
+  {
+   "id": "STaR",
+   "name": "STaR",
+   "html": "STaR",
+   "y": 2022,
+   "fam": "hard",
+   "cite": "Zelikman et al., 2022",
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/639a9a172c044fbb64175b5fad42e9a5-Abstract-Conference.html",
+   "title": "STaR: Bootstrapping Reasoning With Reasoning",
+   "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "STaR",
+     "e": "\\(\\hat q\\propto\\pi_k\\,\\mathbf{1}[\\mathrm{answer}(y)=\\agt]\\) — greedy decoding; unsolved problems receive an answer-conditioned rationalized trace.",
+     "m": "\\(\\max_\\theta\\mathbb{E}_{\\hat q}[\\log\\pi_\\theta(y\\mid x)]\\) — SFT restarted from the base pretrained model every round."
+    }
+   ],
+   "card": {
+    "update": "\\(\\hat q\\propto\\class{anch}{\\pi_k}\\,\\class{tilt}{\\mathbf{1}[\\mathrm{answer}(y)=\\agt]}\\)",
+    "note": "rationalizes unsolved"
+   }
+  },
+  {
+   "id": "QWR",
+   "name": "QWR",
+   "html": "QWR",
+   "y": 2022,
+   "fam": "canon",
+   "cite": "Kozakowski et al., 2022",
+   "url": "https://ieeexplore.ieee.org/document/9892633",
+   "title": "Q-Value Weighted Regression: Reinforcement Learning with Limited Data",
+   "venue": "International Joint Conference on Neural Networks (IJCNN)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "QWR",
+     "e": "\\(q^\\star\\propto\\mu\\,e^{(Q^\\mu-\\hat V^\\mu)/\\alpha}\\), \\(\\hat V^\\mu(s)=\\mathbb{E}_{a\\sim\\mu(\\cdot\\mid s)}[Q^\\mu(s,a)]\\) — counterfactual baseline averaged over several sampled actions per state.",
+     "m": "\\(\\max_\\theta\\mathbb{E}\\big[e^{(Q^\\mu-\\hat V^\\mu)/\\alpha}\\log\\pi_\\theta(a\\mid s)\\big]\\) — forward-KL weighted MLE over the sampled actions."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{anch}{\\mu}\\,\\class{tilt}{e^{(Q^\\mu-\\hat V^\\mu)/\\alpha}}\\)",
+    "note": "counterfactual \\(\\hat V\\)"
+   }
+  },
+  {
+   "id": "MoG-MPO",
+   "name": "MoG-MPO",
+   "html": "MoG-MPO",
+   "y": 2022,
+   "fam": "canon",
+   "cite": "Shahriari et al., 2022",
+   "url": "https://arxiv.org/abs/2204.10256",
+   "title": "Revisiting Gaussian mixture critics in off-policy reinforcement learning: a sample-based approach",
+   "venue": "arXiv:2204.10256",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "MoG-MPO",
+     "e": "\\(q^\\star\\propto\\pi_k\\,e^{Q/\\alpha}\\), \\(Q(s,a)=\\mathbb{E}[R(s,a)]\\) — MPO’s tilt with the mean of a Gaussian-mixture return distribution.",
+     "m": "\\(\\min_\\theta D_{\\mathrm{KL}}(q^\\star\\,\\|\\,\\pi_\\theta)\\), as MPO — the change lives in policy evaluation, the mixture fit by sample-based cross-entropy to target-network return draws."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{anch}{\\pi_k}\\,\\class{tilt}{e^{Q/\\alpha}}\\), \\(Q\\) a MoG mean",
+    "note": "distributional critic"
+   }
+  },
+  {
+   "id": "IQL",
+   "name": "IQL",
+   "html": "IQL",
+   "y": 2022,
+   "fam": "canon",
+   "cite": "Kostrikov et al., 2022",
+   "url": "https://arxiv.org/abs/2110.06169",
+   "title": "Offline Reinforcement Learning with Implicit Q-Learning",
+   "venue": "International Conference on Learning Representations (ICLR)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "IQL",
+     "e": "\\(q^\\star\\propto\\mu\\,e^{A/\\alpha}\\), \\(A=Q_{\\hat\\theta}-V_\\psi\\) with \\(V_\\psi\\) fit by the expectile loss of IQL’s value objective — in-sample value, no off-support query.",
+     "m": "\\(\\max_\\theta\\mathbb{E}_{(s,a)\\sim\\mathcal{D}}\\big[e^{A/\\alpha}\\log\\pi_\\theta(a\\mid s)\\big]\\) — AWR’s projection (advantage-weighted behavioral cloning)."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{anch}{\\mu}\\,\\class{tilt}{e^{(Q-V_\\psi)/\\alpha}}\\)",
+    "note": "expectile \\(V_\\psi\\)"
+   }
+  },
+  {
+   "id": "RAFT",
+   "name": "RAFT",
+   "html": "RAFT",
+   "y": 2023,
+   "fam": "hard",
+   "cite": "Dong et al., 2023",
+   "url": "https://openreview.net/forum?id=m7p5O7zblY",
+   "title": "RAFT: Reward rAnked FineTuning for Generative Foundation Model Alignment",
+   "venue": "Transactions on Machine Learning Research",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "RAFT",
+     "e": "\\(\\hat q=\\mathbf{1}[y=y_{i^\\star}]\\), \\(i^\\star=\\arg\\max_{i\\le K}r(x,y_i)\\), \\(y_{1:K}\\sim\\pi_k\\) at a sampling temperature — per-prompt best-of-\\(K\\).",
+     "m": "\\(\\max_\\theta\\sum_{\\mathcal{B}}\\log\\pi_\\theta(y\\mid x)\\) — SFT on the kept set, decoupled from generation."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{tilt}{\\text{reward best-of-}K\\text{ per prompt}}\\), uniform SFT",
+    "note": ""
+   }
+  },
+  {
+   "id": "TRICE",
+   "name": "TRICE",
+   "html": "TRICE",
+   "y": 2023,
+   "fam": "hard",
+   "cite": "Phan et al., 2023",
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/e69a9560c450ca76584d9eb37e7f5ae8-Abstract-Conference.html",
+   "title": "Training Chain-of-Thought via Latent-Variable Inference",
+   "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "TRICE",
+     "e": "\\(q=p_\\theta(z\\mid y,x)\\), approached by a persistent per-example MCMC chain with proposals \\(\\tilde z\\sim p_\\theta(z\\mid x)\\) accepted iff correct — correct rationales recycled across iterations.",
+     "m": "\\(\\hat g-b=p(y\\mid z',x)\\,\\nabla_\\theta\\log p_\\theta(z'\\mid x)-\\lambda\\,\\nabla_\\theta\\log p_\\theta(\\tilde z\\mid x)\\) — a gradient step with a leave-one-out control variate, unbiased by the score identity."
+    }
+   ],
+   "card": {
+    "update": "targets the posterior \\(p_\\theta(z\\mid y,x)\\) <span class=\"c-proj\">\\(+\\) control variate</span>",
+    "note": ""
+   }
+  },
+  {
+   "id": "ReST-EM",
+   "name": "ReST-EM",
+   "html": "ReST<sup>EM</sup>",
+   "y": 2024,
+   "fam": "hard",
+   "cite": "Singh et al., 2024",
+   "url": "https://openreview.net/forum?id=lNAyUngGFK",
+   "title": "Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models",
+   "venue": "Transactions on Machine Learning Research",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "ReST<sup>EM</sup>",
+     "e": "\\(\\hat q\\propto\\pi_k\\,\\mathbf{1}[\\mathrm{correct}]\\) — temperature sampling, no rationalization.",
+     "m": "\\(\\theta_{k+1}=\\arg\\max_\\theta\\mathbb{E}_x\\,\\mathbb{E}_{y\\sim q_{k+1}}[\\log\\pi_\\theta(y\\mid x)]\\) — SFT of the base pretrained model afresh every round (a reward-weighted log-likelihood for graded \\(h(r)\\))."
+    }
+   ],
+   "card": {
+    "update": "\\(\\hat q\\propto\\class{anch}{\\pi_k}\\,\\class{tilt}{\\mathbf{1}[\\mathrm{correct}]}\\)",
+    "note": "fine-tunes the base afresh"
+   }
+  },
+  {
+   "id": "EXO",
+   "name": "EXO",
+   "html": "EXO",
+   "y": 2024,
+   "fam": "nonw",
+   "cite": "Ji et al., 2024",
+   "url": "https://proceedings.mlr.press/v235/ji24c.html",
+   "title": "Towards Efficient Exact Optimization of Language Model Alignment",
+   "venue": "Proceedings of the 41st International Conference on Machine Learning (ICML)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "EXO",
+     "e": "\\(p_{r_\\phi}(i\\mid y_{1:K},x)=e^{r_\\phi(x,y_i)/\\alpha}\\big/\\sum_j e^{r_\\phi(x,y_j)/\\alpha}\\) — empirical Boltzmann target over \\(K\\) draws from the fixed SFT reference.",
+     "m": "\\(\\min_\\theta\\mathbb{E}\\big[D_{\\mathrm{KL}}(p_{r_\\theta}\\,\\|\\,p_{r_\\phi})\\big]\\) — reverse, mode-seeking KL on the simplex."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{proj}{\\min_\\theta D_{\\mathrm{KL}}(p_{r_\\theta}\\,\\|\\,p_{r_\\phi})}\\)",
+    "note": "empirical target on \\(K\\) samples"
+   }
+  },
+  {
+   "id": "MaxMin-RLHF",
+   "name": "MaxMin-RLHF",
+   "html": "MaxMin-RLHF",
+   "y": 2024,
+   "fam": "nonw",
+   "cite": "Chakraborty et al., 2024",
+   "url": "https://proceedings.mlr.press/v235/chakraborty24b.html",
+   "title": "MaxMin-RLHF: Alignment with Diverse Human Preferences",
+   "venue": "Proceedings of the 41st International Conference on Machine Learning (ICML)",
+   "boundary": true,
+   "rows": [
+    {
+     "label": "MaxMin-RLHF",
+     "e": "Boundary case. Implied target \\(q^\\star\\propto\\pi_{\\mathrm{ref}}\\,e^{r_{\\phi_{o_{\\min}}}/\\alpha}\\), \\(o_{\\min}=\\arg\\min_o J_{r_{\\phi_o}}(\\pi_k)\\) — fixed-anchor target against the worst-off subgroup; the subgroup rewards come from an EM whose <em>E-step</em> hard-assigns users by Bradley–Terry likelihood.",
+     "m": "A PPO update on \\(J_{r_{\\phi_{o_{\\min}}}}(\\pi)-\\alpha\\,\\mathbb{E}_x\\big[D_{\\mathrm{KL}}(\\pi\\,\\|\\,\\pi_{\\mathrm{ref}})\\big]\\) — the reward-learning EM’s <em>M-step</em> refits every \\(r_{\\phi_o}\\) by Bradley–Terry cross-entropy."
+    }
+   ],
+   "card": {
+    "update": "\\(q^\\star\\propto\\class{anch}{\\pi_{\\mathrm{ref}}}\\,\\class{tilt}{e^{r_{\\phi_{o_{\\min}}}/\\alpha}}\\)<br><span class=\"c-proj\">PPO policy step</span>",
+    "note": "\\(o_{\\min}\\) the worst-off subgroup"
+   }
+  },
+  {
+   "id": "QVPO",
+   "name": "QVPO",
+   "html": "QVPO",
+   "y": 2024,
+   "fam": "match",
+   "cite": "Ding et al., 2024",
+   "url": "https://openreview.net/forum?id=UWUUVKtKeu",
+   "title": "Diffusion-based Reinforcement Learning via Q-weighted Variational Policy Optimization",
+   "venue": "The Thirty-eighth Annual Conference on Neural Information Processing Systems",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "QVPO",
+     "e": "\\(w(s,a)=\\max\\big(Q(s,a)-\\bar V(s),\\,0\\big)\\) (or a floored \\(Q\\)), \\(\\bar V\\) the mean of sampled \\(Q\\) — non-negative Q-weight on current-policy samples, with the normalizer dropped.",
+     "m": "\\(\\min_\\theta\\mathbb{E}\\big[w\\,\\mathcal{L}_{\\mathrm{SM}}(\\theta;a,s)\\big]\\) + an entropy term (a denoising loss on uniform action samples) — a variational bound for non-negative weights; efficient behavior policy at interaction time."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{tilt}{\\max(A,0)}\\,\\class{proj}{\\mathcal{L}_{\\mathrm{SM}}}\\)",
+    "note": "linear; \\(+\\) uniform-action entropy"
+   }
+  },
+  {
+   "id": "GMPO",
+   "name": "GMPO",
+   "html": "GMPO",
+   "y": 2024,
+   "fam": "match",
+   "cite": "Zhang et al., 2024",
+   "url": "https://arxiv.org/abs/2412.01245",
+   "title": "Revisiting Generative Policies: A Simpler Reinforcement Learning Algorithmic Perspective",
+   "venue": "arXiv:2412.01245",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "GMPO",
+     "e": "\\(q^\\star(a\\mid s)\\propto\\mu(a\\mid s)\\,e^{(Q-V)/\\alpha}\\) — implicit-Q-learning critic on the offline dataset.",
+     "m": "\\(\\min_\\theta\\mathbb{E}_{(s,a)\\sim\\mathcal{D}_\\mu}\\big[\\tfrac{e^{(Q-V)/\\alpha}}{Z(s)}\\,\\mathcal{L}_{\\mathrm{match}}(\\theta;a,s)\\big]\\) — score- and flow-matching instantiations (GMPG an offline reverse-KL policy-gradient counterpart)."
+    }
+   ],
+   "card": {
+    "update": "\\(\\tfrac{1}{Z(s)}\\class{tilt}{e^{(Q-V)/\\alpha}}\\,\\class{proj}{\\mathcal{L}_{\\mathrm{match}}}\\)",
+    "note": "score and flow instantiations"
+   }
+  },
+  {
+   "id": "DAR",
+   "name": "DAR",
+   "html": "DAR",
+   "y": 2025,
+   "fam": "exact",
+   "cite": "He et al., 2025",
+   "url": "https://arxiv.org/abs/2504.14177",
+   "title": "Direct Advantage Regression: Aligning LLMs with Online AI Reward",
+   "venue": "arXiv:2504.14177",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "DAR",
+     "e": "\\(q^\\star\\propto\\pi_{\\mathrm{ref}}^{\\alpha_{\\mathrm{ref}}/\\alpha}\\,\\pi_k^{\\alpha_{\\mathrm{iter}}/\\alpha}\\,e^{A/\\alpha}\\), \\(\\alpha=\\alpha_{\\mathrm{ref}}+\\alpha_{\\mathrm{iter}}\\) — doubly-anchored geometric mixture; group-mean-baselined, batch-standardized advantage.",
+     "m": "\\(\\max_\\theta\\mathbb{E}_{y\\sim\\pi_k}[w\\log\\pi_\\theta(y\\mid x)]\\), \\(w=\\min\\big((\\pi_{\\mathrm{ref}}/\\pi_k)^{\\alpha_{\\mathrm{ref}}/\\alpha}e^{A/\\alpha},\\,w_{\\mathrm{clip}}\\big)\\) — clipped weighted SFT."
+    }
+   ],
+   "card": {
+    "update": "\\(q^\\star\\propto\\class{anch}{\\pi_{\\mathrm{ref}}^{\\alpha_{\\mathrm{ref}}/\\alpha}\\,\\pi_k^{\\alpha_{\\mathrm{iter}}/\\alpha}}\\,\\class{tilt}{e^{A/\\alpha}}\\)",
+    "note": "\\(\\alpha=\\alpha_{\\mathrm{ref}}+\\alpha_{\\mathrm{iter}}\\)"
+   }
+  },
+  {
+   "id": "PMPO",
+   "name": "PMPO",
+   "html": "PMPO",
+   "y": 2025,
+   "fam": "nonw",
+   "cite": "Abdolmaleki et al., 2025",
+   "url": "https://openreview.net/forum?id=4FVGowGzQb",
+   "title": "Learning from Negative Feedback, or Positive Feedback or Both",
+   "venue": "International Conference on Learning Representations (ICLR)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "PMPO",
+     "e": "\\(q^\\star(y\\mid x)\\propto\\pi_{\\mathrm{ref}}(y\\mid x)\\,p(S\\mid y,x)\\) — success reweighting; the complementary event yields the unpaired rejected branch.",
+     "m": "\\(\\mathcal{J}_{ar}=\\lambda\\,\\mathbb{E}_{\\mathcal{D}_a}[\\log\\pi_\\theta]-(1-\\lambda)\\,\\mathbb{E}_{\\mathcal{D}_r}[\\log\\pi_\\theta]-\\beta\\,\\mathbf{1}[\\lambda\\lt 1]\\,D_{\\mathrm{KL}}(\\pi_{\\mathrm{ref}}\\,\\|\\,\\pi_\\theta)\\) — the reference KL forced by the reparameterization when the rejected branch is present; reference frozen or periodically refreshed."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{proj}{\\lambda\\,\\mathbb{E}_{\\mathcal{D}_a}[\\log\\pi]-(1-\\lambda)\\,\\mathbb{E}_{\\mathcal{D}_r}[\\log\\pi]}\\)",
+    "note": "\\(+\\) forced ref.-KL"
+   }
+  },
+  {
+   "id": "M-STaR",
+   "name": "M-STaR",
+   "html": "M-STaR",
+   "y": 2025,
+   "fam": "hard",
+   "cite": "Liu et al., 2025",
+   "url": "https://proceedings.mlr.press/v267/liu25aj.html",
+   "title": "Diving into Self-Evolving Training for Multimodal Reasoning",
+   "venue": "Proceedings of the 42nd International Conference on Machine Learning (ICML)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "M-STaR",
+     "e": "\\(\\hat q\\propto\\pi_k\\,\\mathbf{1}[\\mathrm{answer}(y)=\\agt]\\), kept to the top-\\(K\\) by the minimum step-level PRM score — a rerank inside the correctness gate.",
+     "m": "\\(\\max_\\theta\\mathbb{E}_{\\hat q}[\\log\\pi_\\theta]\\) — SFT; the iterate propagated by cold-start, warm-start, or continuous self-evolving."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{tilt}{\\text{PRM top-}K\\text{ rerank inside the gate}}\\)",
+    "note": "multimodal"
+   }
+  },
+  {
+   "id": "REST-PG",
+   "name": "REST-PG",
+   "html": "REST-PG",
+   "y": 2025,
+   "fam": "hard",
+   "cite": "Salemi et al., 2025",
+   "url": "https://arxiv.org/abs/2501.04167",
+   "title": "Reasoning-Enhanced Self-Training for Long-Form Personalized Text Generation",
+   "venue": "arXiv:2501.04167",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "REST-PG",
+     "e": "\\(\\hat q\\propto\\pi_k\\,\\mathbf{1}[\\mathcal{R}(x,y,\\hat y)\\ge\\kappa]\\), capped per prompt — an LLM judge scores the response against the user’s reference text; every sample carries a reasoning path over the profile.",
+     "m": "\\(\\max_\\theta\\mathbb{E}\\big[\\mathcal{R}(x,y,\\hat y)\\log\\pi_\\theta(\\hat y\\mid x)\\big]\\) — judge-reward-weighted SFT."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{tilt}{\\text{LLM-judge gate}}\\) <span class=\"c-proj\">judge-reward-weighted SFT</span>",
+    "note": ""
+   }
+  },
+  {
+   "id": "GVM-RAFT",
+   "name": "GVM-RAFT",
+   "html": "GVM-RAFT",
+   "y": 2025,
+   "fam": "hard",
+   "cite": "Yao et al., 2025",
+   "url": "https://openreview.net/forum?id=tA0l08qS5N",
+   "title": "Optimizing Chain-of-Thought Reasoners via Gradient Variance Minimization in Rejection Sampling and RL",
+   "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "GVM-RAFT",
+     "e": "Keep correct responses under per-prompt budgets \\(N_i\\propto \\|g_i\\|/\\sqrt{\\smash[b]{p_i}}\\) (regularized) — allocation by monitored acceptance rate \\(p_i\\) and gradient norm \\(\\|g_i\\|\\), minimizing gradient variance under a compute budget.",
+     "m": "RAFT’s SFT, unchanged."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{tilt}{\\text{keep correct}}\\) under budgets \\(N_i\\propto\\|g_i\\|/\\sqrt{p_i}\\)",
+    "note": "gradient-variance allocation"
+   }
+  },
+  {
+   "id": "DRWR/DAWR",
+   "name": "DRWR/DAWR",
+   "html": "DRWR/DAWR",
+   "y": 2025,
+   "fam": "match",
+   "cite": "Ren et al., 2025",
+   "url": "https://openreview.net/forum?id=mEpqHvbD2h",
+   "title": "Diffusion Policy Policy Optimization",
+   "venue": "International Conference on Learning Representations (ICLR)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "DRWR",
+     "e": "\\(w=\\min\\big(e^{R/\\alpha},\\,w_{\\max}\\big)\\) — exponentiated reward-to-go on rollouts from the current policy, as in RWR.",
+     "m": "\\(\\min_\\theta\\mathbb{E}\\big[w\\,\\mathcal{L}_{\\mathrm{SM}}(\\theta;a^{(0)},s)\\big]\\) — on a pre-trained diffusion policy."
+    },
+    {
+     "label": "DAWR",
+     "e": "\\(w=\\min\\big(e^{A/\\alpha},\\,w_{\\max}\\big)\\) — TD(\\(\\lambda\\)) advantage from a learned critic, over replay transitions, as in AWR.",
+     "m": "\\(\\min_\\theta\\mathbb{E}\\big[w\\,\\mathcal{L}_{\\mathrm{SM}}(\\theta;a^{(0)},s)\\big]\\)."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{tilt}{e^{R/\\alpha}}\\,\\class{proj}{\\mathcal{L}_{\\mathrm{SM}}}\\)",
+    "note": "exponentiated return, as RWR"
+   }
+  },
+  {
+   "id": "EFM/QIPO",
+   "name": "EFM/QIPO",
+   "html": "EFM/QIPO",
+   "y": 2025,
+   "fam": "match",
+   "cite": "Zhang et al., 2025",
+   "url": "https://arxiv.org/abs/2503.04975",
+   "title": "Energy-Weighted Flow Matching for Offline Reinforcement Learning",
+   "venue": "International Conference on Learning Representations (ICLR)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "EFM",
+     "e": "\\(q(a)\\propto p(a)\\,e^{-\\mathcal{E}(a)/\\alpha}\\), \\(\\mathcal{E}=-Q\\) in the RL setting.",
+     "m": "\\(\\min_\\theta\\mathbb{E}\\big[\\tfrac{e^{-\\mathcal{E}(a^{(0)})/\\alpha}}{\\mathbb{E}[e^{-\\mathcal{E}/\\alpha}]}\\,\\mathcal{L}_{\\mathrm{FM}}(\\theta;a^{(0)},s)\\big]\\) — the population minimizer exactly recovers the velocity field of \\(q\\), not an ELBO-surrogate bound."
+    },
+    {
+     "label": "QIPO",
+     "e": "\\(\\pi_{k+1}\\propto\\pi_k\\,e^{Q/\\alpha}\\) — weights softmax-normalized over sampled support actions; the tilt compounds as the support set is periodically regenerated.",
+     "m": "\\(\\min_\\theta\\mathbb{E}\\big[\\mathrm{softmax}(Q/\\alpha)\\,\\mathcal{L}_{\\mathrm{match}}\\big]\\) — EFM’s energy-weighted update (flow or score), after a one-off Q-function fit."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{tilt}{e^{-\\mathcal{E}/\\alpha}}\\,\\class{proj}{\\mathcal{L}_{\\mathrm{FM}}}\\), \\(\\mathcal{E}=-Q\\)",
+    "note": "exact at the optimum"
+   }
+  },
+  {
+   "id": "f-PO",
+   "name": "f-PO",
+   "html": "<i>f</i>-PO",
+   "y": 2025,
+   "fam": "nonw",
+   "cite": "Han et al., 2025",
+   "url": "https://proceedings.mlr.press/v258/han25a.html",
+   "title": "$f$-PO: Generalizing Preference Optimization with $f$-divergence Minimization",
+   "venue": "Proceedings of the 28th International Conference on Artificial Intelligence and Statistics (AISTATS)",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "<i>f</i>-PO",
+     "e": "\\(\\pi^\\star\\propto\\pi_{\\mathrm{ref}}\\,e^{r/\\alpha}\\), implicit reward \\(r_\\theta=\\alpha\\log(\\pi_\\theta/\\pi_{\\mathrm{ref}})\\) — EXO’s tilted optimum.",
+     "m": "\\(\\mathcal{L}_{f\\text{-PO}}\\) of f-PO’s objective — an arbitrary \\(f\\)-divergence to the target over offline preference pairs, label-smoothed by \\(\\ell\\); specific \\(f\\) recover DPO and EXO."
+    }
+   ],
+   "card": {
+    "update": "\\(\\class{proj}{\\mathrm{any}\\ D_f}\\) to \\(\\pi^\\star\\!\\propto\\!\\class{anch}{\\pi_{\\mathrm{ref}}}\\,\\class{tilt}{e^{r/\\alpha}}\\)",
+    "note": "preference pairs"
+   }
+  },
+  {
+   "id": "FEM",
+   "name": "FEM",
+   "html": "FEM",
+   "y": 2025,
+   "fam": "hard",
+   "cite": "Lee et al., 2025",
+   "url": "https://arxiv.org/abs/2512.20169",
+   "title": "Learning to Reason in LLMs by Expectation Maximization",
+   "venue": "arXiv:2512.20169",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "FEM",
+     "e": "\\(\\hat q\\approx p(z\\mid x,\\agt)\\) — the exact rationale posterior, approximated by budgeted rejection sampling, STaR generate-and-filter, or prompt posterior sampling.",
+     "m": "\\(\\max_\\theta\\mathbb{E}_{\\hat q}[\\log\\pi_\\theta]\\) — SFT on the kept rationales; the family is separated by the proposal, not the projection."
+    }
+   ],
+   "card": {
+    "update": "\\(\\hat q\\approx p(z\\mid x,\\agt)\\), the rationale posterior",
+    "note": "compares three proposals"
+   }
+  },
+  {
+   "id": "LPO",
+   "name": "LPO",
+   "html": "LPO",
+   "y": 2026,
+   "fam": "exact",
+   "cite": "Qu et al., 2026",
+   "url": "https://arxiv.org/abs/2605.06139",
+   "title": "Listwise Policy Optimization: Group-based RLVR as Target-Projection on the LLM Response Simplex",
+   "venue": "arXiv:2605.06139",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "LPO",
+     "e": "\\(w^\\star_i\\propto \\tilde\\pi_{k,i}\\,e^{R_i/\\alpha}\\) on the \\(K\\)-candidate simplex, \\(\\tilde\\pi_{k,i}\\propto\\pi_k(y_i\\mid x)/\\pi_b(y_i\\mid x)\\) the renormalized pre-update policy — the Boltzmann tilt restricted to sampled responses.",
+     "m": "\\(\\min_\\theta D(\\tilde\\pi_\\theta\\,\\|\\,w^\\star)\\) for a chosen divergence — forward-KL is <a href=\"#loop\">the weighted-MLE M-step</a>; the reverse-KL form is mode-seeking (<a href=\"#fam-nonw\">the non-weighted-MLE methods</a>)."
+    }
+   ],
+   "card": {
+    "update": "\\(w^\\star_i\\propto\\class{anch}{\\tilde\\pi_{k,i}}\\,\\class{tilt}{e^{R_i/\\alpha}}\\) on the \\(K\\) samples",
+    "note": "\\(\\tilde\\pi_k\\) reweighted by \\(\\pi_k/\\pi_b\\)"
+   }
+  },
+  {
+   "id": "TPO",
+   "name": "TPO",
+   "html": "TPO",
+   "y": 2026,
+   "fam": "exact",
+   "cite": "Kaddour, 2026",
+   "url": "https://arxiv.org/abs/2604.06159",
+   "title": "Target Policy Optimization",
+   "venue": "arXiv:2604.06159",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "TPO",
+     "e": "\\(q_i\\propto\\pi_k(y_i\\mid x)\\,e^{u_i/\\alpha}\\) on the \\(K\\)-candidate simplex, \\(u_i\\) the reward standardized within the group — LPO’s tilt with \\(\\pi_k\\) renormalized over the candidates as anchor in place of \\(\\tilde\\pi_k\\).",
+     "m": "\\(\\min_\\theta D_{\\mathrm{KL}}(q\\,\\|\\,\\pi_\\theta)\\) with \\(\\pi_\\theta\\) renormalized over the candidates — cross-entropy, LPO’s forward-KL form, with zero gradient once \\(\\pi_\\theta\\) matches \\(q\\)."
+    }
+   ],
+   "card": {
+    "update": "\\(q_i\\propto\\class{anch}{\\pi_k(y_i\\mid x)}\\,\\class{tilt}{e^{u_i/\\alpha}}\\) on the \\(K\\) samples",
+    "note": "group-standardized \\(u_i\\)"
+   }
+  },
+  {
+   "id": "EM-NeSy",
+   "name": "EM-NeSy",
+   "html": "EM-NeSy",
+   "y": 2026,
+   "fam": "hard",
+   "cite": "Seibt et al., 2026",
+   "url": "https://arxiv.org/abs/2606.14463",
+   "title": "EM-NeSy: Expectation Maximization for Neurosymbolic Learning",
+   "venue": "arXiv:2606.14463",
+   "boundary": false,
+   "rows": [
+    {
+     "label": "EM-NeSy",
+     "e": "\\(q(z)=p_{\\theta_k}(z\\mid x,\\agt)\\propto p_{\\theta_k}(z\\mid x)\\,p(\\agt\\mid z)\\), the correctness gate for a deterministic symbolic program — exact belief propagation, or loopy belief propagation, rejection sampling, or MAP.",
+     "m": "\\(\\max_\\theta\\mathbb{E}_{q}[\\log p_\\theta(z\\mid x)]\\) over per-symbol marginals — cross-entropy, equal in gradient to the log-likelihood under exact inference."
+    }
+   ],
+   "card": {
+    "update": "\\(q\\propto\\class{anch}{p_{\\theta_k}(z\\mid x)}\\,\\class{tilt}{p(\\agt\\mid z)}\\)",
+    "note": "symbolic program, belief propagation"
+   }
+  },
+  {
+   "id": "AWM",
+   "name": "AWM",
+   "html": "AWM",
+   "y": 2026,
+   "fam": "nonw",
+   "cite": "Xue et al., 2026",
+   "url": "https://icml.cc/virtual/2026/poster/61737",
+   "title": "Advantage Weighted Matching: Aligning RL with Pretraining in Diffusion Models",
+   "venue": "Proceedings of the 43rd International Conference on Machine Learning (ICML)",
+   "boundary": true,
+   "rows": [
+    {
+     "label": "AWM",
+     "e": "Boundary case. Implied target \\(q^\\star\\propto\\pi_{\\mathrm{ref}}\\,e^{A/\\alpha}\\), \\(A_i=\\big(r(x,a^{(0)}_i)-\\bar r(x)\\big)/\\mathrm{std}(r)\\) — target implied by the reference-KL objective; signed group-relative advantage on current-policy samples per prompt \\(x\\), \\(\\pi_{\\mathrm{ref}}\\) the base model or an EMA of the policy.",
+     "m": "A GRPO clipped-ratio update on \\(\\mathbb{E}\\big[\\tfrac{\\pi_\\theta}{\\pi_{\\theta_{\\mathrm{old}}}}A_i\\big]-\\alpha\\,D_{\\mathrm{KL}}(\\pi_\\theta\\,\\|\\,\\pi_{\\mathrm{ref}})\\) — ratio \\(\\exp(-(\\ell_\\theta-\\ell_{\\theta_{\\mathrm{old}}}))\\) through the flow-matching ELBO, KL estimated in velocity space."
+    }
+   ],
+   "card": {
+    "update": "\\(q^\\star\\propto\\class{anch}{\\pi_{\\mathrm{ref}}}\\,\\class{tilt}{e^{A/\\alpha}}\\)<br><span class=\"c-proj\">GRPO M-step, ratio via flow-matching ELBO</span>",
+    "note": "signed group-standardized \\(A\\), velocity-space KL"
+   }
+  }
+ ],
+ "cards": {
+  "canon": [
+   {
+    "id": "RWR",
+    "name": "RWR",
+    "update": "\\(\\class{anch}{\\pi_k}\\,\\class{tilt}{e^{r(s,a)/\\alpha_k}}\\)",
+    "note": "immediate reward",
+    "boundary": false
+   },
+   {
+    "id": "LAWER",
+    "name": "LAWER",
+    "update": "\\(\\pi\\propto\\class{tilt}{e^{\\bar A/\\alpha'}}\\), \\(\\bar A\\) standardized",
+    "note": "learned \\(Q\\), FQI",
+    "boundary": false
+   },
+   {
+    "id": "PoWER",
+    "name": "PoWER",
+    "update": "\\(\\class{anch}{p_\\theta(\\tau)}\\,\\class{tilt}{R(\\tau)}\\), episodic return",
+    "note": "parameter noise",
+    "boundary": false
+   },
+   {
+    "id": "REPS",
+    "name": "REPS",
+    "update": "\\(\\class{anch}{\\mu(s,a)}\\,\\class{tilt}{e^{A_V/\\alpha}}\\)",
+    "note": "Bellman error, linear \\(V\\)",
+    "boundary": false
+   },
+   {
+    "id": "AC-REPS",
+    "name": "AC-REPS",
+    "update": "\\(\\class{tilt}{e^{A/\\alpha}}\\), \\(A\\) from a learned critic",
+    "note": "preference reward",
+    "boundary": false
+   },
+   {
+    "id": "MPO",
+    "name": "MPO",
+    "update": "\\(\\class{anch}{\\pi_k}\\,\\class{tilt}{e^{Q^{\\pi_k}/\\alpha}}\\), \\(\\alpha\\) from a KL dual",
+    "note": "Retrace critic",
+    "boundary": false
+   },
+   {
+    "id": "Decoupled MPO",
+    "name": "Decoupled MPO",
+    "update": "\\(\\class{anch}{\\pi_k}\\,\\class{tilt}{e^{Q^{\\pi_k}/\\alpha}}\\)",
+    "note": "non-Gaussian",
+    "boundary": false
+   },
+   {
+    "id": "RHPO",
+    "name": "RHPO",
+    "update": "\\(\\class{anch}{\\pi_k(a\\mid s,i)}\\,\\class{tilt}{e^{\\hat Q(s,a,i)/\\alpha}}\\)",
+    "note": "per task \\(i\\)",
+    "boundary": false
+   },
+   {
+    "id": "V-MPO",
+    "name": "V-MPO",
+    "update": "\\(\\class{anch}{\\pi_k}\\,\\class{tilt}{e^{A/\\alpha}}\\), \\(n\\)-step \\(A\\)",
+    "note": "top half of batch",
+    "boundary": false
+   },
+   {
+    "id": "MO-MPO",
+    "name": "MO-MPO/MO-V-MPO",
+    "update": "\\(\\class{anch}{\\pi_k}\\,\\class{tilt}{e^{Q_j/\\alpha_j}}\\) per objective \\(j\\)",
+    "note": "",
+    "boundary": false
+   },
+   {
+    "id": "MoG-MPO",
+    "name": "MoG-MPO",
+    "update": "\\(\\class{anch}{\\pi_k}\\,\\class{tilt}{e^{Q/\\alpha}}\\), \\(Q\\) a MoG mean",
+    "note": "distributional critic",
+    "boundary": false
+   },
+   {
+    "id": "MARWIL",
+    "name": "MARWIL",
+    "update": "\\(\\class{anch}{\\mu}\\,\\class{tilt}{e^{A^\\mu/\\alpha}}\\)",
+    "note": "normalized \\(A\\)",
+    "boundary": false
+   },
+   {
+    "id": "AWR",
+    "name": "AWR",
+    "update": "\\(\\class{anch}{\\mu_k}\\,\\class{tilt}{e^{A^{\\mu_k}/\\alpha}}\\)",
+    "note": "return minus learned \\(V\\)",
+    "boundary": false
+   },
+   {
+    "id": "AWAC",
+    "name": "AWAC",
+    "update": "\\(\\class{anch}{\\mu}\\,\\class{tilt}{e^{A^{\\pi_k}/\\alpha}}\\)",
+    "note": "TD critic, fixed \\(\\alpha\\)",
+    "boundary": false
+   },
+   {
+    "id": "QWR",
+    "name": "QWR",
+    "update": "\\(\\class{anch}{\\mu}\\,\\class{tilt}{e^{(Q^\\mu-\\hat V^\\mu)/\\alpha}}\\)",
+    "note": "counterfactual \\(\\hat V\\)",
+    "boundary": false
+   },
+   {
+    "id": "IQL",
+    "name": "IQL",
+    "update": "\\(\\class{anch}{\\mu}\\,\\class{tilt}{e^{(Q-V_\\psi)/\\alpha}}\\)",
+    "note": "expectile \\(V_\\psi\\)",
+    "boundary": false
+   },
+   {
+    "id": "ICQ",
+    "name": "ICQ",
+    "update": "\\(\\class{anch}{\\mu}\\,\\class{tilt}{e^{Q/\\alpha}}/Z(s)\\)",
+    "note": "in-sample, multi-agent",
+    "boundary": false
+   }
+  ],
+  "exact": [
+   {
+    "id": "RAML",
+    "name": "RAML",
+    "update": "\\(q(y\\mid \\ygt)\\propto\\class{tilt}{e^{r(y,\\ygt)/\\alpha}}\\)",
+    "note": "label-built, fixed target",
+    "boundary": false
+   },
+   {
+    "id": "MCTS-RPO",
+    "name": "MCTS-RPO",
+    "update": "\\(\\bar q=\\class{anch}{\\pi_k}\\cdot\\class{tilt}{\\alpha_N/(\\nu-Q)}\\)",
+    "note": "visit-count \\(\\alpha_N\\)",
+    "boundary": false
+   },
+   {
+    "id": "CRR",
+    "name": "CRR",
+    "update": "\\(q^\\star\\propto\\class{anch}{\\mu}\\,\\class{tilt}{\\mathbf{1}[A\\gt 0]}\\)",
+    "note": "sign-gate variant",
+    "boundary": false
+   },
+   {
+    "id": "DAR",
+    "name": "DAR",
+    "update": "\\(q^\\star\\propto\\class{anch}{\\pi_{\\mathrm{ref}}^{\\alpha_{\\mathrm{ref}}/\\alpha}\\,\\pi_k^{\\alpha_{\\mathrm{iter}}/\\alpha}}\\,\\class{tilt}{e^{A/\\alpha}}\\)",
+    "note": "\\(\\alpha=\\alpha_{\\mathrm{ref}}+\\alpha_{\\mathrm{iter}}\\)",
+    "boundary": false
+   },
+   {
+    "id": "LPO",
+    "name": "LPO",
+    "update": "\\(w^\\star_i\\propto\\class{anch}{\\tilde\\pi_{k,i}}\\,\\class{tilt}{e^{R_i/\\alpha}}\\) on the \\(K\\) samples",
+    "note": "\\(\\tilde\\pi_k\\) reweighted by \\(\\pi_k/\\pi_b\\)",
+    "boundary": false
+   },
+   {
+    "id": "TPO",
+    "name": "TPO",
+    "update": "\\(q_i\\propto\\class{anch}{\\pi_k(y_i\\mid x)}\\,\\class{tilt}{e^{u_i/\\alpha}}\\) on the \\(K\\) samples",
+    "note": "group-standardized \\(u_i\\)",
+    "boundary": false
+   }
+  ],
+  "hard": [
+   {
+    "id": "STaR",
+    "name": "STaR",
+    "update": "\\(\\hat q\\propto\\class{anch}{\\pi_k}\\,\\class{tilt}{\\mathbf{1}[\\mathrm{answer}(y)=\\agt]}\\)",
+    "note": "rationalizes unsolved",
+    "boundary": false
+   },
+   {
+    "id": "TRICE",
+    "name": "TRICE",
+    "update": "targets the posterior \\(p_\\theta(z\\mid y,x)\\) <span class=\"c-proj\">\\(+\\) control variate</span>",
+    "note": "",
+    "boundary": false
+   },
+   {
+    "id": "RAFT",
+    "name": "RAFT",
+    "update": "\\(\\class{tilt}{\\text{reward best-of-}K\\text{ per prompt}}\\), uniform SFT",
+    "note": "",
+    "boundary": false
+   },
+   {
+    "id": "GVM-RAFT",
+    "name": "GVM-RAFT",
+    "update": "\\(\\class{tilt}{\\text{keep correct}}\\) under budgets \\(N_i\\propto\\|g_i\\|/\\sqrt{p_i}\\)",
+    "note": "gradient-variance allocation",
+    "boundary": false
+   },
+   {
+    "id": "ReST-EM",
+    "name": "ReST<sup>EM</sup>",
+    "update": "\\(\\hat q\\propto\\class{anch}{\\pi_k}\\,\\class{tilt}{\\mathbf{1}[\\mathrm{correct}]}\\)",
+    "note": "fine-tunes the base afresh",
+    "boundary": false
+   },
+   {
+    "id": "REST-PG",
+    "name": "REST-PG",
+    "update": "\\(\\class{tilt}{\\text{LLM-judge gate}}\\) <span class=\"c-proj\">judge-reward-weighted SFT</span>",
+    "note": "",
+    "boundary": false
+   },
+   {
+    "id": "M-STaR",
+    "name": "M-STaR",
+    "update": "\\(\\class{tilt}{\\text{PRM top-}K\\text{ rerank inside the gate}}\\)",
+    "note": "multimodal",
+    "boundary": false
+   },
+   {
+    "id": "FEM",
+    "name": "FEM",
+    "update": "\\(\\hat q\\approx p(z\\mid x,\\agt)\\), the rationale posterior",
+    "note": "compares three proposals",
+    "boundary": false
+   },
+   {
+    "id": "EM-NeSy",
+    "name": "EM-NeSy",
+    "update": "\\(q\\propto\\class{anch}{p_{\\theta_k}(z\\mid x)}\\,\\class{tilt}{p(\\agt\\mid z)}\\)",
+    "note": "symbolic program, belief propagation",
+    "boundary": false
+   }
+  ],
+  "nonw": [
+   {
+    "id": "SPU",
+    "name": "SPU",
+    "update": "\\(\\class{proj}{\\min_\\theta D_{\\mathrm{KL}}(\\pi_\\theta\\,\\|\\,q^\\star)}\\)",
+    "note": "supervised regression",
+    "boundary": false
+   },
+   {
+    "id": "VIREL",
+    "name": "VIREL",
+    "update": "\\(\\class{proj}{\\min_\\theta D_{\\mathrm{KL}}(\\pi_\\theta\\,\\|\\,p_\\omega)}\\)",
+    "note": "\\(\\alpha_\\omega=\\) Bellman residual",
+    "boundary": false
+   },
+   {
+    "id": "Muesli",
+    "name": "Muesli",
+    "update": "\\(\\class{proj}{-\\mathbb{E}_{\\pi}[A]+\\lambda\\,\\mathrm{KL}(\\pi_{\\mathrm{CMPO}}\\,\\|\\,\\pi)}\\)",
+    "note": "clipped CMPO target",
+    "boundary": false
+   },
+   {
+    "id": "EXO",
+    "name": "EXO",
+    "update": "\\(\\class{proj}{\\min_\\theta D_{\\mathrm{KL}}(p_{r_\\theta}\\,\\|\\,p_{r_\\phi})}\\)",
+    "note": "empirical target on \\(K\\) samples",
+    "boundary": false
+   },
+   {
+    "id": "f-PO",
+    "name": "<i>f</i>-PO",
+    "update": "\\(\\class{proj}{\\mathrm{any}\\ D_f}\\) to \\(\\pi^\\star\\!\\propto\\!\\class{anch}{\\pi_{\\mathrm{ref}}}\\,\\class{tilt}{e^{r/\\alpha}}\\)",
+    "note": "preference pairs",
+    "boundary": false
+   },
+   {
+    "id": "PMPO",
+    "name": "PMPO",
+    "update": "\\(\\class{proj}{\\lambda\\,\\mathbb{E}_{\\mathcal{D}_a}[\\log\\pi]-(1-\\lambda)\\,\\mathbb{E}_{\\mathcal{D}_r}[\\log\\pi]}\\)",
+    "note": "\\(+\\) forced ref.-KL",
+    "boundary": false
+   },
+   {
+    "id": "SAC",
+    "name": "SAC",
+    "update": "\\(\\class{proj}{\\min_\\theta D_{\\mathrm{KL}}(\\pi_\\theta\\,\\|\\,e^{Q_{\\mathrm{soft}}/\\alpha}/Z)}\\)",
+    "note": "soft values, no \\(\\pi_k\\) factor",
+    "boundary": false
+   },
+   {
+    "id": "MaxMin-RLHF",
+    "name": "MaxMin-RLHF<sup>†</sup>",
+    "update": "\\(q^\\star\\propto\\class{anch}{\\pi_{\\mathrm{ref}}}\\,\\class{tilt}{e^{r_{\\phi_{o_{\\min}}}/\\alpha}}\\)<br><span class=\"c-proj\">PPO policy step</span>",
+    "note": "\\(o_{\\min}\\) the worst-off subgroup",
+    "boundary": true
+   },
+   {
+    "id": "AWM",
+    "name": "AWM<sup>†</sup>",
+    "update": "\\(q^\\star\\propto\\class{anch}{\\pi_{\\mathrm{ref}}}\\,\\class{tilt}{e^{A/\\alpha}}\\)<br><span class=\"c-proj\">GRPO M-step, ratio via flow-matching ELBO</span>",
+    "note": "signed group-standardized \\(A\\), velocity-space KL",
+    "boundary": true
+   }
+  ],
+  "match": [
+   {
+    "id": "QVPO",
+    "name": "QVPO",
+    "update": "\\(\\class{tilt}{\\max(A,0)}\\,\\class{proj}{\\mathcal{L}_{\\mathrm{SM}}}\\)",
+    "note": "linear; \\(+\\) uniform-action entropy",
+    "boundary": false
+   },
+   {
+    "id": "DRWR/DAWR",
+    "name": "DRWR",
+    "update": "\\(\\class{tilt}{e^{R/\\alpha}}\\,\\class{proj}{\\mathcal{L}_{\\mathrm{SM}}}\\)",
+    "note": "exponentiated return, as RWR",
+    "boundary": false
+   },
+   {
+    "id": "DRWR/DAWR",
+    "name": "DAWR",
+    "update": "\\(\\class{tilt}{e^{A/\\alpha}}\\,\\class{proj}{\\mathcal{L}_{\\mathrm{SM}}}\\)",
+    "note": "baselined advantage, as AWR",
+    "boundary": false
+   },
+   {
+    "id": "GMPO",
+    "name": "GMPO",
+    "update": "\\(\\tfrac{1}{Z(s)}\\class{tilt}{e^{(Q-V)/\\alpha}}\\,\\class{proj}{\\mathcal{L}_{\\mathrm{match}}}\\)",
+    "note": "score and flow instantiations",
+    "boundary": false
+   },
+   {
+    "id": "EFM/QIPO",
+    "name": "EFM/QIPO",
+    "update": "\\(\\class{tilt}{e^{-\\mathcal{E}/\\alpha}}\\,\\class{proj}{\\mathcal{L}_{\\mathrm{FM}}}\\), \\(\\mathcal{E}=-Q\\)",
+    "note": "exact at the optimum",
+    "boundary": false
+   }
+  ],
+  "canon_cols": [
+   {
+    "title": "RWR to REPS",
+    "cards": [
+     {
+      "id": "RWR",
+      "name": "RWR",
+      "update": "\\(\\class{anch}{\\pi_k}\\,\\class{tilt}{e^{r(s,a)/\\alpha_k}}\\)",
+      "note": "immediate reward",
+      "boundary": false
+     },
+     {
+      "id": "LAWER",
+      "name": "LAWER",
+      "update": "\\(\\pi\\propto\\class{tilt}{e^{\\bar A/\\alpha'}}\\), \\(\\bar A\\) standardized",
+      "note": "learned \\(Q\\), FQI",
+      "boundary": false
+     },
+     {
+      "id": "PoWER",
+      "name": "PoWER",
+      "update": "\\(\\class{anch}{p_\\theta(\\tau)}\\,\\class{tilt}{R(\\tau)}\\), episodic return",
+      "note": "parameter noise",
+      "boundary": false
+     },
+     {
+      "id": "REPS",
+      "name": "REPS",
+      "update": "\\(\\class{anch}{\\mu(s,a)}\\,\\class{tilt}{e^{A_V/\\alpha}}\\)",
+      "note": "Bellman error, linear \\(V\\)",
+      "boundary": false
+     },
+     {
+      "id": "AC-REPS",
+      "name": "AC-REPS",
+      "update": "\\(\\class{tilt}{e^{A/\\alpha}}\\), \\(A\\) from a learned critic",
+      "note": "preference reward",
+      "boundary": false
+     }
+    ]
+   },
+   {
+    "title": "MPO branch",
+    "cards": [
+     {
+      "id": "MPO",
+      "name": "MPO",
+      "update": "\\(\\class{anch}{\\pi_k}\\,\\class{tilt}{e^{Q^{\\pi_k}/\\alpha}}\\), \\(\\alpha\\) from a KL dual",
+      "note": "Retrace critic",
+      "boundary": false
+     },
+     {
+      "id": "Decoupled MPO",
+      "name": "Decoupled MPO",
+      "update": "\\(\\class{anch}{\\pi_k}\\,\\class{tilt}{e^{Q^{\\pi_k}/\\alpha}}\\)",
+      "note": "non-Gaussian",
+      "boundary": false
+     },
+     {
+      "id": "RHPO",
+      "name": "RHPO",
+      "update": "\\(\\class{anch}{\\pi_k(a\\mid s,i)}\\,\\class{tilt}{e^{\\hat Q(s,a,i)/\\alpha}}\\)",
+      "note": "per task \\(i\\)",
+      "boundary": false
+     },
+     {
+      "id": "V-MPO",
+      "name": "V-MPO",
+      "update": "\\(\\class{anch}{\\pi_k}\\,\\class{tilt}{e^{A/\\alpha}}\\), \\(n\\)-step \\(A\\)",
+      "note": "top half of batch",
+      "boundary": false
+     },
+     {
+      "id": "MO-MPO",
+      "name": "MO-MPO/MO-V-MPO",
+      "update": "\\(\\class{anch}{\\pi_k}\\,\\class{tilt}{e^{Q_j/\\alpha_j}}\\) per objective \\(j\\)",
+      "note": "",
+      "boundary": false
+     },
+     {
+      "id": "MoG-MPO",
+      "name": "MoG-MPO",
+      "update": "\\(\\class{anch}{\\pi_k}\\,\\class{tilt}{e^{Q/\\alpha}}\\), \\(Q\\) a MoG mean",
+      "note": "distributional critic",
+      "boundary": false
+     }
+    ]
+   },
+   {
+    "title": "off-policy and offline",
+    "cards": [
+     {
+      "id": "MARWIL",
+      "name": "MARWIL",
+      "update": "\\(\\class{anch}{\\mu}\\,\\class{tilt}{e^{A^\\mu/\\alpha}}\\)",
+      "note": "normalized \\(A\\)",
+      "boundary": false
+     },
+     {
+      "id": "AWR",
+      "name": "AWR",
+      "update": "\\(\\class{anch}{\\mu_k}\\,\\class{tilt}{e^{A^{\\mu_k}/\\alpha}}\\)",
+      "note": "return minus learned \\(V\\)",
+      "boundary": false
+     },
+     {
+      "id": "AWAC",
+      "name": "AWAC",
+      "update": "\\(\\class{anch}{\\mu}\\,\\class{tilt}{e^{A^{\\pi_k}/\\alpha}}\\)",
+      "note": "TD critic, fixed \\(\\alpha\\)",
+      "boundary": false
+     },
+     {
+      "id": "QWR",
+      "name": "QWR",
+      "update": "\\(\\class{anch}{\\mu}\\,\\class{tilt}{e^{(Q^\\mu-\\hat V^\\mu)/\\alpha}}\\)",
+      "note": "counterfactual \\(\\hat V\\)",
+      "boundary": false
+     },
+     {
+      "id": "IQL",
+      "name": "IQL",
+      "update": "\\(\\class{anch}{\\mu}\\,\\class{tilt}{e^{(Q-V_\\psi)/\\alpha}}\\)",
+      "note": "expectile \\(V_\\psi\\)",
+      "boundary": false
+     },
+     {
+      "id": "ICQ",
+      "name": "ICQ",
+      "update": "\\(\\class{anch}{\\mu}\\,\\class{tilt}{e^{Q/\\alpha}}/Z(s)\\)",
+      "note": "in-sample, multi-agent",
+      "boundary": false
+     }
+    ]
+   }
+  ]
+ }
+}

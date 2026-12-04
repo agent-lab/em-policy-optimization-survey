@@ -1,0 +1,119 @@
+---
+// The page. The paper's text comes from src/generated/paper.json and the methods from src/generated/methods.json
+// (both written by ../../sync_website.py from the paper's LaTeX); the page's own text is here and in src/content/.
+import Base, { type TocItem } from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import SecHead from '../components/SecHead.astro';
+import Tex from '../components/Tex.astro';
+import Timeline from '../components/Timeline.astro';
+import FamilySection from '../components/FamilySection.astro';
+import Icon from '../components/Icon.astro';
+import { loopDiagram } from '../lib/clouds';
+import { FAMILIES } from '../lib/families';
+import { methods } from '../lib/methods';
+import { site, colabUrl, githubUrl } from '../lib/site';
+import paper from '../generated/paper.json';
+import loopHtml from '../content/loop.html?raw';
+import taxonomyHtml from '../content/taxonomy.html?raw';
+import banditHtml from '../content/bandit.html?raw';
+
+const P = paper as Record<string, string>;
+const toc: TocItem[] = [
+  { id: 'abstract', title: 'Abstract' },
+  { id: 'loop', title: 'The materialize-then-project loop' },
+  { id: 'taxonomy', title: 'Taxonomy' },
+  { id: 'timeline', title: 'Surveyed methods by year' },
+  { id: 'bandit', title: 'Worked example: a two-action bandit', short: 'Worked example' },
+  ...FAMILIES.map((f) => ({ id: `fam-${f.key}`, title: f.short })),
+  { id: 'optimizations', title: 'Code-level optimizations' },
+  { id: 'notebooks', title: 'Notebooks' },
+  { id: 'bibtex', title: 'Citation' },
+];
+---
+<Base toc={toc}>
+  <Hero slot="hero" />
+
+  <div class="teaser wide">
+    <figure class="fig">
+      <div class="fig-frame" set:html={loopDiagram('teaser', 'The EM policy-optimization loop: the E-step materializes the target, the M-step projects it back onto the policy, and the fitted policy becomes the next anchor.')} />
+      <figcaption><span class="fig-label">Figure 1.</span> The <span class="mtp">materialize-then-project</span> loop. The <span class="e-word">E-step</span> materializes a non-parametric target by tilting the <span class="c-anch">anchor</span> policy with an <span class="c-tilt">exponentiated advantage</span>. The <span class="m-word">M-step</span> <span class="c-proj">projects</span> that target back onto the parametric policy by weighted maximum likelihood. The fitted policy becomes the next E-step’s anchor.</figcaption>
+    </figure>
+  </div>
+
+  <blockquote class="pullquote">
+    <small>EM inverts the question reinforcement learning usually asks, <em>which actions maximize future reward?</em>, into</small>
+    “Assuming future reward is maximized, which actions were most likely to have been taken?”
+  </blockquote>
+
+  <section aria-labelledby="abstract">
+    <h2 class="label abstract-h" id="abstract">Abstract</h2>
+    <Tex html={P['abstract']} />
+    <details class="more">
+      <summary>How this survey relates to earlier surveys</summary>
+      <div class="more-body table-wrap">
+        <table class="t">
+          <thead><tr><th>Survey</th><th>Domain coverage</th><th>Organizing principle</th><th>EM</th></tr></thead>
+          <tbody set:html={P['related-surveys']} />
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <SecHead id="loop" title={'The <span class="mtp">materialize-then-project</span> loop'}
+      lede="Treat the action as a latent variable and optimality as observed evidence. Policy improvement then becomes inference, making optimality more likely. EM alternates two ascents on the evidence lower bound of that likelihood, one for each step below." />
+    <Tex html={loopHtml} />
+  </section>
+
+  <section>
+    <SecHead id="taxonomy" title="Taxonomy"
+      lede="The canonical loop has a closed-form Boltzmann E-step, projected by detached-weight forward-KL weighted MLE. Every other surveyed method reshapes one of the two steps. Those changes fall into four families. A shared layer of code-level optimizations sits on top of all of them." />
+    <Tex html={taxonomyHtml} />
+    <Tex html={P['families-intro']} />
+  </section>
+
+  <section>
+    <SecHead id="timeline" title="Surveyed methods by year"
+      lede={`The ${methods.length} methods the survey covers, by the year of their paper and coloured by family. Select a method to see the E-step, the M-step and the paper. A dashed outline and <span class="dag">†</span> mark a boundary case.`} />
+    <Timeline />
+  </section>
+
+  <section>
+    <SecHead id="bandit" title="Worked example: EM in a two-action bandit" />
+    <Tex html={banditHtml} />
+  </section>
+
+  {FAMILIES.map((f) => <FamilySection fam={f} />)}
+
+  <section>
+    <SecHead id="optimizations" title="Code-level optimizations" />
+    <Tex html={P['opt-intro']} />
+    <div class="opt-cols wide">
+      <div class="opt-col e"><p class="col-head">E-step</p><Tex html={P['opt-E']} /></div>
+      <div class="opt-col m"><p class="col-head">M-step</p><Tex html={P['opt-M']} /></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="nb-list wide" id="notebooks">
+      {site.notebooks.map((nb) => (
+        <article class="nb-card">
+          <h3>{nb.title}</h3>
+          <p>{nb.text}</p>
+          <p class="nb-actions">
+            <a class="btn primary" href={colabUrl(nb.file)} target="_blank" rel="noopener"><Icon name="play" />Open in Colab</a>
+            <a class="btn" href={githubUrl(nb.file)} target="_blank" rel="noopener"><Icon name="code" />Open on GitHub</a>
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <SecHead id="bibtex" title="Citation" />
+    <div class="bibtex">
+      <button class="copy-btn" type="button" id="copy-bibtex"><Icon name="copy" /><span>Copy</span></button>
+      <pre id="bibtex-block">{site.bibtex}</pre>
+    </div>
+  </section>
+</Base>
