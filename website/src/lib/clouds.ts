@@ -165,7 +165,7 @@ export function loopDiagram(key: string, label?: string): string {
 
   // The tray's tab, where the hand-drawn arrow into the modified step starts.
   const tabLabel = cfg.tab
-    ? overlay(`ll-tab ll-tab-${cfg.tab.step}`, cfg.tab.step === 'M' ? W - 110 : 110, H - 11, H, cfg.tab.text)
+    ? overlay(`ll-tab ll-tab-${cfg.tab.step}`, cfg.tab.step === 'M' ? W - 110 : 110, H, H, cfg.tab.text)
     : '';
   const labels =
     tabLabel +

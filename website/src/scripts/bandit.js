@@ -371,7 +371,7 @@
 
     function drawLog() {
       if (!st.rows.length) {
-        ui.log.innerHTML = '<li class="bd-log-empty">Press <strong>E-step</strong> to build the first target.</li>';
+        ui.log.innerHTML = '';
         return;
       }
       ui.log.innerHTML = st.rows.slice(-8).map(r => {
