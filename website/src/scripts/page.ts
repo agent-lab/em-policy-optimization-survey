@@ -1,4 +1,4 @@
-// Page behaviour. Everything is rendered at build time; this script adds the timeline's filters and search, the
+// Page behaviour. Everything is rendered at build time; this script adds the timeline's family filters, the
 // method drawer (its content is a <template> per method), the header (reading progress, current section, contents),
 // the theme toggle, the BibTeX copy button, and the two-action bandit.
 import '../scripts/bandit.js';
@@ -9,15 +9,13 @@ declare global {
 
 const FAMS = ['canon', 'exact', 'hard', 'nonw', 'match'];
 
-/* ---- Timeline: show or hide a family, and search ---------------------------------------------------------------- */
+/* ---- Timeline: show or hide a family ---------------------------------------------------------------------------- */
 function wireFilters() {
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('#legend button')];
-  const search = document.getElementById('tl-search') as HTMLInputElement | null;
   const chips = [...document.querySelectorAll<HTMLElement>('.chip')];
   const active = new Set(FAMS);
   const apply = () => {
-    const q = (search?.value ?? '').trim().toLowerCase();
-    for (const c of chips) c.classList.toggle('dim', !(active.has(c.dataset.fam!) && (!q || c.dataset.search!.includes(q))));
+    for (const c of chips) c.classList.toggle('dim', !active.has(c.dataset.fam!));
   };
   for (const btn of buttons) {
     btn.addEventListener('click', () => {
@@ -31,7 +29,6 @@ function wireFilters() {
       apply();
     });
   }
-  search?.addEventListener('input', apply);
 }
 
 /* ---- Method drawer ------------------------------------------------------------------------------------------------- */

@@ -1,17 +1,17 @@
 ---
 // The surveyed methods by year, one row per year as in the paper's vertical timeline (timeline_vertical.tex).
-// Filters and search are wired in scripts/page.ts.
+// The family filters are wired in scripts/page.ts.
 import { methods, years } from '../lib/methods';
-import { FAMILIES, FAM_LEGEND, FAM_NAME } from '../lib/families';
-const search = (m: (typeof methods)[number]) => `${m.name} ${m.cite} ${m.title} ${FAM_NAME[m.fam]}`.toLowerCase();
+import { FAMILIES, FAM_LEGEND } from '../lib/families';
 ---
 <div class="tl-controls wide">
+  {/* The buttons fill the row: each grows by a share of the spare width in proportion to its label, so they keep
+      their relative widths. */}
   <div class="legend" id="legend" role="group" aria-label="Show or hide a family">
     {FAMILIES.map((f) => (
-      <button type="button" class={`c-${f.key}`} data-fam={f.key} aria-pressed="true">{FAM_LEGEND[f.key]}</button>
+      <button type="button" class={`c-${f.key}`} data-fam={f.key} aria-pressed="true" style={`flex-grow: ${FAM_LEGEND[f.key].length}`}>{FAM_LEGEND[f.key]}</button>
     ))}
   </div>
-  <input class="tl-search" id="tl-search" type="search" placeholder="Search methods, authors, titles" aria-label="Search methods" />
 </div>
 <div class="timeline wide" id="timeline-grid">
   {years.map((y) => (
@@ -19,7 +19,7 @@ const search = (m: (typeof methods)[number]) => `${m.name} ${m.cite} ${m.title} 
       <div class="tl-year">{y}</div>
       <div class="tl-chips">
         {methods.filter((m) => m.y === y).map((m) => (
-          <button type="button" class:list={['chip', `c-${m.fam}`, { 'is-boundary': m.boundary }]} data-id={m.id} data-fam={m.fam} data-search={search(m)}
+          <button type="button" class:list={['chip', `c-${m.fam}`, { 'is-boundary': m.boundary }]} data-id={m.id} data-fam={m.fam}
             title={`${m.name}: ${m.cite}${m.boundary ? ' (boundary case)' : ''}`}>
             <b><Fragment set:html={m.html} />{m.boundary && <span class="dag">†</span>}</b><small>{m.cite.split(',')[0]}</small>
           </button>

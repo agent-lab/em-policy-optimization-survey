@@ -236,17 +236,17 @@ button { font: inherit; }
     display: block; position: fixed; z-index: 5;
     top: calc(var(--header-h) + 36px);
     left: 24px;
-    width: 240px; max-height: calc(100vh - var(--header-h) - 72px); overflow: auto;
-    font-family: var(--sans); font-size: 14px; line-height: 1.38;
+    width: 260px; max-height: calc(100vh - var(--header-h) - 72px); overflow: auto;
+    font-family: var(--sans); font-size: 15.5px; line-height: 1.38;
     scrollbar-width: none;
   }
   .site-header .toc-menu { display: none; }
 }
-.toc .toc-title { font-size: 11.5px; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px 12px; }
+.toc .toc-title { font-size: 12px; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px 12px; }
 .toc a { display: flex; gap: 6px; padding: 3.5px 8px 3.5px 11px; color: var(--muted); text-decoration: none; border-left: 1px solid var(--line); }
 .toc a:hover { color: var(--ink); }
 .toc a.active { color: var(--ink); border-left: 2px solid var(--accent); padding-left: 10px; }
-.toc li.sub a { padding-left: 31px; font-size: 13px; }
+.toc li.sub a { padding-left: 31px; font-size: 14px; }
 .toc li.sub a.active { padding-left: 30px; }
 
 /* ---------------------------------------------------------------- hero */
@@ -503,23 +503,17 @@ a.taxo-label:hover { color: var(--ink); }
 @media (max-width: 480px) { .mods { grid-template-columns: minmax(0, 1fr); } .mod + .mod { border-left: 0; } }
 
 /* ---------------------------------------------------------------- method timeline */
-.tl-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 1.4rem 0 0.6rem; font-family: var(--sans); }
+.tl-controls { margin: 1.4rem 0 0.6rem; font-family: var(--sans); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px; }
 /* the legend buttons look like the chips of their family */
 .legend button {
-  display: inline-flex; align-items: center; height: 30px; padding: 0 10px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; flex: 1 1 auto; height: 30px; padding: 0 10px; cursor: pointer;
   font-size: 13px; font-weight: 560; color: var(--ink); border-radius: 3px;
   background: color-mix(in oklab, var(--fc) 9%, var(--bg-elev)); border: 1px solid color-mix(in oklab, var(--fc) 42%, var(--bg));
   transition: opacity 0.2s, border-color 0.12s, background 0.12s;
 }
 .legend button[aria-pressed='false'] { opacity: 0.45; border-style: dashed; }
 .legend button:hover { border-color: var(--fc); background: color-mix(in oklab, var(--fc) 16%, var(--bg-elev)); }
-.tl-search {
-  height: 30px; width: min(260px, 100%); padding: 0 10px; font: inherit; font-size: 13.5px; color: var(--ink);
-  background: var(--bg-elev); border: 1px solid var(--line-strong); border-radius: 5px;
-}
-.tl-search::placeholder { color: var(--muted); }
-.tl-search:focus { outline: none; border-color: var(--accent); }
 
 .timeline { margin: 0.4rem 0 0.8rem; border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--line-strong); font-family: var(--sans); }
 .tl-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; padding: 9px 0; }
