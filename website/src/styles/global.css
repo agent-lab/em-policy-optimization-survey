@@ -381,15 +381,6 @@ button { font: inherit; }
 /* ---------------------------------------------------------------- abstract */
 .abstract-h { margin-top: 3.4rem !important; scroll-margin-top: calc(var(--header-h) + 24px); }
 
-
-ol.contrib { list-style: none; padding: 0; margin: 0.4rem 0 1.4rem; counter-reset: c; }
-ol.contrib > li { counter-increment: c; position: relative; padding: 0.7rem 0 0.7rem 2.6rem; margin: 0; border-top: 1px solid var(--line); font-size: 0.95em; line-height: 1.6; color: var(--ink-2); }
-ol.contrib > li:last-child { border-bottom: 1px solid var(--line); }
-ol.contrib > li::before {
-  content: counter(c, decimal-leading-zero); position: absolute; left: 0; top: 0.95rem;
-  font-family: var(--mono); font-size: 12px; color: var(--accent);
-}
-
 /* ---------------------------------------------------------------- disclosures */
 details.fold { border-top: 1px solid var(--line); }
 details.fold:last-of-type { border-bottom: 1px solid var(--line); }
