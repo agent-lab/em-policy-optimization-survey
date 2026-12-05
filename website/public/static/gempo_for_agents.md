@@ -308,7 +308,7 @@ $$
 $$
 with $Q^\pi(s_t,a_t,t)=\sum_{\tilde t\ge t} r_{\tilde t}$ the return to go, $\langle\cdot\rangle_{w(\tau)}$ an importance-weighted average that reuses past rollouts and discards those of small weight.
 
-**Relative entropy policy search** (REPS) (Peters et al. 2010)<span id="sec:reps" data-label="sec:reps"></span> notes that increasing returns by directly optimizing a policy might throw away information that later could prove useful. To deal with this problem, it adds an explicit step constraint that limits how far the update moves from the data. Scoring actions by observed return favors biased solutions that drop the states where poor actions were sampled. Taking the best observed action collapses exploration into premature convergence, which Kakade (2001) traced to regularizing the Euclidean size of the parameter step. REPS instead limits the information lost per update and controls the full state-action distribution. It bounds the relative entropy of the new joint distribution $q(s,a)=d(s)\pi(a\mid s)$ to the previous data distribution $\mu$ while maximizing reward, and it adds a stationarity constraint that preserves the implied state marginal consistent with the dynamics. The stationarity condition is imposed on a small basis of state features $\varphi(s)$ (hand-crafted from positions and velocities in the original robotics setting), so it contributes $\dim\varphi$ equalities in place of $|\mathcal{S}|$. With a multiplier $\alpha$ for the KL bound and a feature-linear value $V(s)=\omega^\top\varphi(s)$ for the stationarity constraint, Lagrangian stationarity giving the *E-step* form
+**Relative entropy policy search** (REPS) (Peters et al. 2010)<span id="sec:reps" data-label="sec:reps"></span> notes that increasing returns by directly optimizing a policy might throw away information that later could prove useful. To deal with this problem, it adds an explicit step constraint that limits how far the update moves from the data. Scoring actions by observed return favors biased solutions that drop the states where poor actions were sampled. Taking the best observed action collapses exploration into premature convergence, which Kakade (2001) traced to regularizing the Euclidean size of the parameter step. REPS instead limits the information lost per update and controls the full state-action distribution. It bounds the relative entropy of the new joint distribution $q(s,a)=d(s)\pi(a\mid s)$ to the previous data distribution $\mu$ while maximizing reward, and it adds a stationarity constraint that preserves the implied state marginal consistent with the dynamics. The stationarity condition is imposed on a small basis of state features $\varphi(s)$ (hand-crafted from positions and velocities in the original robotics setting), so it contributes $\dim\varphi$ equalities in place of $|\mathcal{S}|$. With a multiplier $\alpha$ for the KL bound and a feature-linear value $V(s)=\omega^\top\varphi(s)$ for the stationarity constraint, Lagrangian stationarity gives the *E-step* form
 $$
 \begin{equation}
   q^\star(s,a)\ \propto\ \underbrace{\mu(s,a)}_{\text{data}}\,\underbrace{\exp\!\big(A_V(s,a)/\alpha\big)}_{\text{Bellman-error tilt}},
@@ -603,7 +603,7 @@ with the indicator held as a stop-gradient mask and the epochs stopped once the 
 
 **Soft actor-critic** (SAC) (Haarnoja, Zhou, Abbeel, et al. 2018)<span id="sec:sac" data-label="sec:sac"></span> is the off-policy actor-critic of the maximum-entropy branch of control as inference (3). It approximates *soft policy iteration*, which Haarnoja, Zhou, Abbeel, et al. (2018) derive in the tabular setting (their Section 4.1). Soft policy iteration alternates soft policy evaluation with an improvement step that builds the Boltzmann distribution of the soft action value of the current policy at every state and projects it onto a policy class $\Pi$ by the reverse KL, the information projection,
 $$
-\pi_{k+1}(\cdot\mid s)\;=\;\arg\min_{\pi\in\Pi}\;D_{\mathrm{KL}}\!\Big(\pi(\cdot\mid s)\,\Big\|\,\frac{\exp\!\big(Q^{\pi_k}_{\mathrm{soft}}(s,\cdot)/\alpha\big)}{Z(s)}\Big),
+\pi_{k+1}(\cdot\mid s)\;=\;\arg\min_{\pi\in\Pi}\;D_{\mathrm{KL}}\!\Big(\pi(\cdot\mid s)\,\Big\|\,\frac{\exp\!\big(Q^{\pi_k}_{\mathrm{soft}}(s,\cdot)/\alpha\big)}{Z(s)}\Big).
 $$
 The authors describe this step as a projection of the improved policy onto $\Pi$, so the loop materializes a target and projects onto it in their own terms. SAC does not run either step to convergence. It alternates stochastic-gradient steps on a learned soft critic and on the policy, and fits the policy by the KL above averaged over states from a replay buffer, minimized through a reparameterized policy. The soft value $Q_{\mathrm{soft}}$ adds the entropy of the policy at later states, scaled by $\alpha$, to the return. Haarnoja, Zhou, Abbeel, et al. (2018) absorb $\alpha$ into the reward by scaling it by $1/\alpha$, and Haarnoja, Zhou, Hartikainen, et al. (2018) keep it explicit, fixed or adjusted by a dual toward a target entropy. The target carries no factor of $\pi_k$. These are the three choices of 3 in which SAC departs from the canonical loop, with a fixed prior as anchor, soft values, and the reverse KL. This divergence needs samples of the policy and the value of the critic, not samples of the target, which makes it practical for continuous actions. For soft policy iteration with exact soft values and finitely many actions, Haarnoja, Zhou, Abbeel, et al. (2018) prove that the projected policy does not decrease the soft action value (their Lemma 2), a guarantee about the entropy-regularized return, not the return itself. The one property of the projection that the proof uses is that $\pi_k\in\Pi$ is a feasible choice, so the result holds for any $\pi_{k+1}\in\Pi$ whose KL to the target is no larger than that of $\pi_k$ at every state. SAC does not inherit the guarantee, because a few gradient steps on the state-averaged KL, against a learned critic, can increase the KL at some states.
 
@@ -713,7 +713,7 @@ $$
   \mathcal{L}_{\mathrm{SM}}(\theta;\, a^{(0)}, s)
   = \mathbb{E}_{n\sim\mathcal{U}\{1,\dots,N\},\;\xi\sim\mathcal{N}(0,I)}\!\Big[
     \big\lVert \xi - \xi_\theta(\sqrt{1-\sigma_n^2}\,a^{(0)} + \sigma_n\xi,\, n,\, s)\big\rVert^2
-  \Big],
+  \Big]
 \end{equation}
 $$
 is a reweighting of [eq:elbo-bound], uniform over denoising steps, that serves as a practical surrogate for $-\log\pi_\theta$.
@@ -2643,7 +2643,7 @@ Thus $\sigma=0$ gives the deterministic rate $O(1/k_{\max})$. With noise, the co
 
 **Theorem 3** (Linear convergence under an assumed contraction). *Under 4 with $\pi_0\in\mathbb{B}$ and $\zeta_N\le(1-\gamma_M)\zeta_{\mathbb{B}}$, the sampled iterates $\pi_{k+1}=M_N(\pi_k)$ satisfy, with probability at least $1-\delta$,
 $$
-\operatorname{dist}(\pi_k,\pi^\star)\;\le\;\gamma_M^{k}\,\operatorname{dist}(\pi_0,\pi^\star)\;+\;\frac{\zeta_N}{1-\gamma_M},\qquad k=0,1,2,\dots
+\operatorname{dist}(\pi_k,\pi^\star)\;\le\;\gamma_M^{k}\,\operatorname{dist}(\pi_0,\pi^\star)\;+\;\frac{\zeta_N}{1-\gamma_M},\qquad k=0,1,2,\dots,
 $$
 so the iterates converge linearly to a ball of radius $\zeta_N/(1-\gamma_M)$ around $\pi^\star$.*
 
