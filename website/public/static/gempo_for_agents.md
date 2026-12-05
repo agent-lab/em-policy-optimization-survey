@@ -909,6 +909,10 @@ The open question is whether an optimization is specific to the task, the model 
 
 In this survey paper, we covered expectation-maximization methods for policy optimization, unified by the *<span style="color: mtpcolor">materialize-then-project</span>* loop. EM-based policy optimization spans a variety of policy classes, task settings, and reward signals, from continuous control and robotic manipulation through offline reinforcement learning, preference-based alignment of language models, and self-training on verifiable-reward reasoning, most recently reaching the expressive generative policies of diffusion and flow matching. We further summarized the existing studies that modify the *E-step* and/or the *M-step*, organized by how far they depart from the canonical loop. We finally presented the code-level optimizations for practical performance, from temperature control and advantage filtering to trust regions and reference-policy anchoring, and illustrated a subset with reproducible sweeps and ablations on MPO and V-MPO across three continuous-control tasks.
 
+## Acknowledgments
+
+This work was supported by an EPSRC Doctoral Landscape Award (DLA) from UK Research and Innovation (UKRI). We would like to also acknowledge the assistance given by Research IT and the use of the Computational Shared Facility at The University of Manchester.
+
 ## Contents of the Appendix
 
 ## Notation
