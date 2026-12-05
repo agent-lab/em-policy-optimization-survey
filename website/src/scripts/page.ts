@@ -13,18 +13,11 @@ const FAMS = ['canon', 'exact', 'hard', 'nonw', 'match'];
 function wireFilters() {
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('#legend button')];
   const search = document.getElementById('tl-search') as HTMLInputElement | null;
-  const status = document.getElementById('tl-status');
   const chips = [...document.querySelectorAll<HTMLElement>('.chip')];
   const active = new Set(FAMS);
   const apply = () => {
     const q = (search?.value ?? '').trim().toLowerCase();
-    let shown = 0;
-    for (const c of chips) {
-      const on = active.has(c.dataset.fam!) && (!q || c.dataset.search!.includes(q));
-      c.classList.toggle('dim', !on);
-      if (on) shown++;
-    }
-    if (status) status.textContent = `${shown} of ${chips.length} shown`;
+    for (const c of chips) c.classList.toggle('dim', !(active.has(c.dataset.fam!) && (!q || c.dataset.search!.includes(q))));
   };
   for (const btn of buttons) {
     btn.addEventListener('click', () => {

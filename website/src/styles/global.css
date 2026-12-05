@@ -199,7 +199,7 @@ button { font: inherit; }
 @media (max-width: 400px) { .site-header .hide-xs { display: none; } .site-header { gap: 8px; padding: 0 12px; } }
 
 .icon-btn {
-  display: inline-grid; place-items: center; width: 34px; height: 34px; border: 0; background: transparent;
+  display: inline-grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 5px; background: transparent;
   color: var(--ink-2); cursor: pointer;
 }
 .icon-btn:hover { background: var(--surface); color: var(--ink); }
@@ -215,7 +215,7 @@ button { font: inherit; }
 /* The contents: a menu in the header, and a rail in the left margin on wide screens. */
 .toc-menu { position: relative; }
 .toc-menu > summary {
-  list-style: none; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 10px; cursor: pointer;
+  list-style: none; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 10px; border-radius: 5px; cursor: pointer;
   color: var(--ink-2); font-weight: 520;
 }
 .toc-menu > summary::-webkit-details-marker { display: none; }
@@ -282,7 +282,7 @@ button { font: inherit; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 12px;
   font-family: var(--sans); font-size: 14px; font-weight: 560; letter-spacing: -0.005em;
-  color: var(--ink); background: var(--bg-elev); border: 1px solid var(--line-strong);
+  color: var(--ink); background: var(--bg-elev); border: 1px solid var(--line-strong); border-radius: 5px;
   text-decoration: none; transition: border-color 0.12s, background 0.12s;
 }
 .btn:hover { border-color: var(--ink); }
@@ -505,20 +505,21 @@ a.taxo-label:hover { color: var(--ink); }
 /* ---------------------------------------------------------------- method timeline */
 .tl-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 1.4rem 0 0.6rem; font-family: var(--sans); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px; }
+/* the legend buttons look like the chips of their family */
 .legend button {
-  display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 10px; cursor: pointer;
-  font-size: 13px; font-weight: 520; color: var(--ink-2); background: var(--bg-elev); border: 1px solid var(--line-strong);
+  display: inline-flex; align-items: center; height: 30px; padding: 0 10px; cursor: pointer;
+  font-size: 13px; font-weight: 560; color: var(--ink); border-radius: 3px;
+  background: color-mix(in oklab, var(--fc) 9%, var(--bg-elev)); border: 1px solid color-mix(in oklab, var(--fc) 42%, var(--bg));
+  transition: opacity 0.2s, border-color 0.12s, background 0.12s;
 }
-.legend button .k { font-family: var(--mono); font-size: 11px; color: var(--muted); }
 .legend button[aria-pressed='false'] { opacity: 0.45; border-style: dashed; }
-.legend button:hover { border-color: var(--ink); }
+.legend button:hover { border-color: var(--fc); background: color-mix(in oklab, var(--fc) 16%, var(--bg-elev)); }
 .tl-search {
   height: 30px; width: min(260px, 100%); padding: 0 10px; font: inherit; font-size: 13.5px; color: var(--ink);
-  background: var(--bg-elev); border: 1px solid var(--line-strong); border-radius: 0;
+  background: var(--bg-elev); border: 1px solid var(--line-strong); border-radius: 5px;
 }
 .tl-search::placeholder { color: var(--muted); }
 .tl-search:focus { outline: none; border-color: var(--accent); }
-.tl-status { font-size: 12.5px; color: var(--muted); font-family: var(--mono); margin-left: auto; }
 
 .timeline { margin: 0.4rem 0 0.8rem; border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--line-strong); font-family: var(--sans); }
 .tl-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; padding: 9px 0; }
@@ -527,19 +528,18 @@ a.taxo-label:hover { color: var(--ink); }
 .tl-row.empty .tl-year { color: var(--line-strong); }
 .tl-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip {
-  display: inline-flex; align-items: baseline; gap: 7px; padding: 4px 9px 5px 8px; cursor: pointer; text-align: left;
+  display: inline-flex; align-items: baseline; gap: 7px; padding: 4px 9px 5px; border-radius: 3px; cursor: pointer; text-align: left;
   font-size: 13.5px; line-height: 1.3; color: var(--ink);
   background: color-mix(in oklab, var(--fc) 9%, var(--bg-elev)); border: 1px solid color-mix(in oklab, var(--fc) 42%, var(--bg));
   transition: opacity 0.2s, border-color 0.12s, background 0.12s;
 }
-.chip::before { content: ''; width: 7px; height: 7px; flex: none; background: var(--fc); align-self: center; }
 .chip b { font-weight: 640; }
 .chip small { font-size: 11.5px; color: var(--muted); }
 .chip:hover { border-color: var(--fc); background: color-mix(in oklab, var(--fc) 16%, var(--bg-elev)); }
 .chip.is-boundary { border-style: dashed; background: transparent; }
 .chip.dim { opacity: 0.16; }
-.chip.c-canon { --fc: var(--canon); } .chip.c-exact { --fc: var(--exact); } .chip.c-hard { --fc: var(--hard); }
-.chip.c-nonw { --fc: var(--nonw); } .chip.c-match { --fc: var(--match); }
+.c-canon { --fc: var(--canon); } .c-exact { --fc: var(--exact); } .c-hard { --fc: var(--hard); }
+.c-nonw { --fc: var(--nonw); } .c-match { --fc: var(--match); }
 @media (max-width: 560px) { .tl-row { grid-template-columns: minmax(0, 1fr); gap: 6px; } .tl-year { padding-top: 0; } .chip small { display: none; } }
 
 /* ---------------------------------------------------------------- family sections */
@@ -569,7 +569,7 @@ a.taxo-label:hover { color: var(--ink); }
 @media (max-width: 820px) { .tray-cols { grid-template-columns: minmax(0, 1fr); } }
 .mcard {
   display: flex; flex-direction: column; gap: 3px; width: 100%; min-width: 0; padding: 8px 10px 9px; cursor: pointer; text-align: left;
-  font-family: var(--sans); color: var(--ink); background: var(--bg-elev); border: 1px solid var(--line-strong);
+  font-family: var(--sans); color: var(--ink); background: var(--bg-elev); border: 1px solid var(--line-strong); border-radius: 5px;
   transition: border-color 0.12s, transform 0.12s;
 }
 .mcard:hover { border-color: var(--fc, var(--ink)); }
@@ -713,7 +713,7 @@ a.taxo-label:hover { color: var(--ink); }
 
 /* ---------------------------------------------------------------- notebooks */
 .nb-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 4.4rem 0 1.6rem; scroll-margin-top: calc(var(--header-h) + 20px); }
-.nb-card { display: flex; flex-direction: column; padding: 18px 18px 16px; background: var(--bg-elev); border: 1px solid var(--line); font-family: var(--sans); }
+.nb-card { display: flex; flex-direction: column; padding: 18px 18px 16px; background: var(--bg-elev); border: 1px solid var(--line); border-radius: 5px; font-family: var(--sans); }
 .page .nb-card h3 { margin: 0 0 8px; font-size: 17px; }
 .nb-card p { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
 .nb-card .nb-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: auto 0 0; padding-top: 10px; }
@@ -729,6 +729,7 @@ a.taxo-label:hover { color: var(--ink); }
 .copy-btn {
   position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; cursor: pointer;
   font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--ink-2); background: var(--bg-elev); border: 1px solid var(--line-strong);
+  border-radius: 5px;
 }
 .copy-btn:hover { color: var(--ink); border-color: var(--ink); }
 .copy-btn svg { width: 14px; height: 14px; }

@@ -10,7 +10,6 @@ import FamilySection from '../components/FamilySection.astro';
 import Icon from '../components/Icon.astro';
 import { loopDiagram } from '../lib/clouds';
 import { FAMILIES } from '../lib/families';
-import { methods } from '../lib/methods';
 import { site, colabUrl, githubUrl } from '../lib/site';
 import paper from '../generated/paper.json';
 import loopHtml from '../content/loop.html?raw';
@@ -73,8 +72,7 @@ const toc: TocItem[] = [
   </section>
 
   <section>
-    <SecHead id="timeline" title="Surveyed methods by year"
-      lede={`The ${methods.length} methods the survey covers, by the year of their paper and coloured by family. Select a method to see the E-step, the M-step and the paper. A dashed outline and <span class="dag">†</span> mark a boundary case.`} />
+    <SecHead id="timeline" title="Surveyed methods by year" />
     <Timeline />
   </section>
 

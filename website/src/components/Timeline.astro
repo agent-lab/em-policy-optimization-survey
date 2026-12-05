@@ -3,17 +3,15 @@
 // Filters and search are wired in scripts/page.ts.
 import { methods, years } from '../lib/methods';
 import { FAMILIES, FAM_LEGEND, FAM_NAME } from '../lib/families';
-const count = (f: string) => methods.filter((m) => m.fam === f).length;
 const search = (m: (typeof methods)[number]) => `${m.name} ${m.cite} ${m.title} ${FAM_NAME[m.fam]}`.toLowerCase();
 ---
 <div class="tl-controls wide">
   <div class="legend" id="legend" role="group" aria-label="Show or hide a family">
     {FAMILIES.map((f) => (
-      <button type="button" data-fam={f.key} aria-pressed="true"><span class={`sw sw-${f.key}`} />{FAM_LEGEND[f.key]} <span class="k">{count(f.key)}</span></button>
+      <button type="button" class={`c-${f.key}`} data-fam={f.key} aria-pressed="true">{FAM_LEGEND[f.key]}</button>
     ))}
   </div>
   <input class="tl-search" id="tl-search" type="search" placeholder="Search methods, authors, titles" aria-label="Search methods" />
-  <span class="tl-status" id="tl-status" aria-live="polite">{methods.length} of {methods.length} shown</span>
 </div>
 <div class="timeline wide" id="timeline-grid">
   {years.map((y) => (
