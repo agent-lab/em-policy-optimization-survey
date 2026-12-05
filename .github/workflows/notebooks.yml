@@ -1,6 +1,6 @@
 name: Notebooks
 
-# Runs the notebooks in notebooks/ on every change to them or to the code they use. GEMPO_SMOKE=1 shortens the
+# Runs the notebooks in notebooks/ on every change to them or to the code they use. SMOKE_TEST=1 shortens the
 # training runs of 03_train_mpo_vmpo.ipynb, so the job checks that every cell runs, not the returns it reaches.
 
 on:
@@ -29,5 +29,5 @@ jobs:
           pip install "gymnasium[mujoco]>=1.0" numpy pandas matplotlib nbmake
       - name: Run the notebooks
         env:
-          GEMPO_SMOKE: '1'
+          SMOKE_TEST: '1'
         run: pytest --nbmake --nbmake-timeout=1200 notebooks/

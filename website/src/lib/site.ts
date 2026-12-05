@@ -29,8 +29,8 @@ export const site = {
   ],
   // href: null shows the link as coming soon.
   links: [
-    { label: 'Paper', note: 'PDF', href: 'static/paper/gempo_survey.pdf', icon: 'paper', primary: true },
-    { label: 'Markdown', href: 'static/gempo_for_agents.md', icon: 'markdown', title: 'A plain-Markdown rendering of the paper, generated from the paper’s LaTeX source' },
+    { label: 'Paper', note: 'PDF', href: 'static/paper/em-policy-optimization-survey.pdf', icon: 'paper', primary: true },
+    { label: 'Markdown', href: 'static/paper/em-policy-optimization-survey.md', icon: 'markdown', title: 'A plain-Markdown rendering of the paper, generated from the paper’s LaTeX source' },
     { label: 'Code', href: 'https://github.com/agent-lab/em-policy-optimization-survey', icon: 'code' },
     { label: 'Notebooks', href: '#notebooks', icon: 'play', title: 'Notebooks that run in Google Colab' },
     { label: 'BibTeX', href: '#bibtex', icon: 'quote' },

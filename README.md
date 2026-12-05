@@ -3,13 +3,13 @@
 One *materialize-then-project* loop that unifies EM-based policy optimization across continuous control, offline RL, LLM alignment, verifiable-reward reasoning, and generative policies.
 
 [![Project page](https://img.shields.io/badge/project-page-1f3f99)](https://agent-lab.github.io/em-policy-optimization-survey/)
-[![Paper](https://img.shields.io/badge/paper-PDF-a51866)](website/public/static/paper/gempo_survey.pdf)
+[![Paper](https://img.shields.io/badge/paper-PDF-a51866)](website/public/static/paper/em-policy-optimization-survey.pdf)
 [![Notebooks](https://github.com/agent-lab/em-policy-optimization-survey/actions/workflows/notebooks.yml/badge.svg)](https://github.com/agent-lab/em-policy-optimization-survey/actions/workflows/notebooks.yml)
 [![Colab: bandit](https://img.shields.io/badge/Colab-01%20bandit-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/agent-lab/em-policy-optimization-survey/blob/main/notebooks/01_two_action_bandit.ipynb)
 [![Colab: Appendix C](https://img.shields.io/badge/Colab-02%20Appendix%20C-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/agent-lab/em-policy-optimization-survey/blob/main/notebooks/02_appendix_c_ablations.ipynb)
 [![Colab: training](https://img.shields.io/badge/Colab-03%20training-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/agent-lab/em-policy-optimization-survey/blob/main/notebooks/03_train_mpo_vmpo.ipynb)
 
-[**Project page**](https://agent-lab.github.io/em-policy-optimization-survey/) | [Paper (PDF)](website/public/static/paper/gempo_survey.pdf) | [Code](code/) | [Notebooks](notebooks/) | [Markdown for agents](website/public/static/gempo_for_agents.md)
+[**Project page**](https://agent-lab.github.io/em-policy-optimization-survey/) | [Paper (PDF)](website/public/static/paper/em-policy-optimization-survey.pdf) | [Code](code/) | [Notebooks](notebooks/) | [Markdown for agents](website/public/static/paper/em-policy-optimization-survey.md)
 
 ## Abstract
 
