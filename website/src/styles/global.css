@@ -38,8 +38,9 @@
   --sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  --body: 1080px;
+  --body: 100%; /* the text column fills the window; give it a length (e.g. 1400px) to cap it instead */
   --wide: var(--body); /* figures, tables, the timeline and widgets: the same width as the text */
+  --gutter: clamp(16px, 2.4vw, 40px); /* the space on either side of the column */
   --radius: 2px;
   --header-h: 50px;
   --shadow: 0 1px 2px rgb(30 25 10 / 0.05), 0 6px 18px rgb(30 25 10 / 0.06);
@@ -47,10 +48,10 @@
   color-scheme: light;
 }
 
-/* Text and figures share one column, a little wider on large screens. From 1656px the contents rail sits at the
-   left edge, and the page fills the rest of the window beside it (--rail-space). */
+/* Text and figures share one column, which fills the window. From 1440px the contents rail sits at the left edge
+   (24px in, 260px wide), and the column fills the rest of the window beside it (--rail-space). */
 :root { --rail-space: 0px; }
-@media (min-width: 1656px) { :root { --rail-space: 236px; --body: 1160px; } }
+@media (min-width: 1440px) { :root { --rail-space: 284px; } }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
@@ -231,7 +232,7 @@ button { font: inherit; }
 .toc-panel li.sub a { padding-left: 38px; font-size: 13px; }
 
 .toc { display: none; }
-@media (min-width: 1656px) {
+@media (min-width: 1440px) {
   .toc {
     display: block; position: fixed; z-index: 5;
     top: calc(var(--header-h) + 36px);
@@ -251,7 +252,7 @@ button { font: inherit; }
 
 /* ---------------------------------------------------------------- hero */
 .hero { padding: clamp(36px, 7vw, 84px) 0 clamp(20px, 3vw, 32px); }
-.hero-inner { width: min(var(--wide), 100% - 32px); margin: 0 auto; }
+.hero-inner { width: min(var(--wide), 100% - 2 * var(--gutter)); margin: 0 auto; }
 .hero h1 {
   margin: 0;
   font-family: var(--serif); font-weight: 600; font-size: clamp(33px, 4.6vw, 62px);
@@ -298,7 +299,6 @@ button { font: inherit; }
    their children are grid items of the page. */
 .page {
   display: grid;
-  --gutter: 16px;
   grid-template-columns:
     [full-start] minmax(var(--gutter), 1fr)
     [wide-start] minmax(0, calc((var(--wide) - var(--body)) / 2))
@@ -730,7 +730,7 @@ a.taxo-label:hover { color: var(--ink); }
 
 /* ---------------------------------------------------------------- footer */
 .site-footer { border-top: 1px solid var(--line); padding: 22px 0 30px; font-family: var(--sans); font-size: 13px; color: var(--muted); }
-.site-footer .inner { width: min(var(--wide), 100% - 32px); margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; }
+.site-footer .inner { width: min(var(--wide), 100% - 2 * var(--gutter)); margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .site-footer a { color: var(--ink-2); text-decoration: none; }
 .site-footer a:hover { color: var(--accent); }
@@ -741,5 +741,5 @@ a.taxo-label:hover { color: var(--ink); }
   details.fold, details.more { break-inside: avoid; }
 }
 
-/* From 1656px the page fills the window to the right of the contents rail (last, so it wins over the paddings above). */
+/* From 1440px the page fills the window to the right of the contents rail (last, so it wins over the paddings above). */
 .hero, .page, .site-footer { padding-left: var(--rail-space); }
