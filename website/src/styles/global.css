@@ -274,7 +274,7 @@ button { font: inherit; }
 .byline sup { font-size: 0.68em; color: var(--muted); margin-left: 1px; }
 .byline .affil { color: var(--ink-2); }
 .byline .affil div { margin: 0; }
-.byline .lab { margin-top: 6px; color: var(--muted); font-size: 14px; }
+.byline .lab, .byline .equal { margin-top: 6px; color: var(--muted); font-size: 14px; }
 .byline .lab a { color: var(--muted); }
 .byline .lab a:hover { color: var(--ink); }
 @media (max-width: 720px) { .byline { grid-template-columns: minmax(0, 1fr); } }

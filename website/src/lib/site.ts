@@ -10,10 +10,11 @@ export const site = {
     'One materialize-then-project loop that unifies EM-based policy optimization across control, offline RL, alignment, reasoning and generative policies.',
   // Shown under the title.
   dek: 'One <span class="mtp">materialize-then-project</span> loop for EM-based policy optimization, from continuous control and offline RL to the alignment of language models, verifiable-reward reasoning and generative policies.',
+  // equal: true marks equal contribution, the * of the paper's title footnote.
   authors: [
     { name: 'Adrian Mircea Nenu', affiliations: [1], url: 'https://scholar.google.com/citations?user=nrKouOEAAAAJ' },
-    { name: 'Satya Prakash Dash', affiliations: [1], url: 'https://scholar.google.com/citations?hl=en&user=xMJKojkAAAAJ' },
-    { name: 'Victor M. Yeom-Song', affiliations: [2], url: 'https://scholar.google.com/citations?user=Q9d8UN8AAAAJ&hl=en&oi=ao' },
+    { name: 'Satya Prakash Dash', affiliations: [1], equal: true, url: 'https://scholar.google.com/citations?hl=en&user=xMJKojkAAAAJ' },
+    { name: 'Victor M. Yeom-Song', affiliations: [2], equal: true, url: 'https://scholar.google.com/citations?user=Q9d8UN8AAAAJ&hl=en&oi=ao' },
     { name: 'Yingxiao Huo', affiliations: [1], url: 'https://scholar.google.com/citations?user=Mqjy1pAAAAAJ&hl=en' },
     { name: 'Beining Zhang', affiliations: [1], url: 'https://scholar.google.com/citations?hl=en&user=iZuJ3wMAAAAJ' },
     { name: 'Yihe Zhou', affiliations: [1], url: 'https://scholar.google.com/citations?user=pR_1KMIAAAAJ&hl=zh-CN&oi=ao' },

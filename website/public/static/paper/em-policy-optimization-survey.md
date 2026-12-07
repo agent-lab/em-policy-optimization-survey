@@ -1,6 +1,8 @@
 # A Survey of Expectation-Maximization Methods for Policy Optimization in Deep Reinforcement Learning
 
-Adrian Mircea Nenu, Satya Prakash Dash, Victor M. Yeom-Song, Yingxiao Huo, Beining Zhang, Yihe Zhou, Hossein Abdi, Brendan Bennett, Samuel Kaski, Mingfei Sun
+Adrian Mircea Nenu, Satya Prakash Dash\*, Victor M. Yeom-Song\*, Yingxiao Huo, Beining Zhang, Yihe Zhou, Hossein Abdi, Brendan Bennett, Samuel Kaski, Mingfei Sun
+
+\* Equal contribution
 
 *A plain-Markdown rendering of the arXiv version of the paper, generated from its LaTeX source. Section, equation, theorem, figure and table numbers match the PDF. The figures are drawn in the PDF; here each keeps its caption and the text it contains.*
 

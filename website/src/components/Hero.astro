@@ -13,8 +13,9 @@ const external = (href: string) => /^https?:/.test(href);
       <div class="authors">
         <h2>Authors</h2>
         {site.authors.map((a, i) => (
-          <Fragment><span><a href={a.url} target="_blank" rel="noopener">{a.name}</a><sup>{a.affiliations.join(',')}</sup>{i < site.authors.length - 1 ? ',' : ''}</span>{' '}</Fragment>
+          <Fragment><span><a href={a.url} target="_blank" rel="noopener">{a.name}</a><sup>{a.affiliations.join(',')}{a.equal ? '*' : ''}</sup>{i < site.authors.length - 1 ? ',' : ''}</span>{' '}</Fragment>
         ))}
+        {site.authors.some((a) => a.equal) && <div class="equal"><sup>*</sup>&#8202;Equal contribution</div>}
       </div>
       <div class="affil">
         <h2>Affiliations</h2>
