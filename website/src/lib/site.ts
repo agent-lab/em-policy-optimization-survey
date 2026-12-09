@@ -31,11 +31,11 @@ export const site = {
   // href: null shows the link as coming soon.
   links: [
     { label: 'Paper', note: 'PDF', href: 'static/paper/em-policy-optimization-survey.pdf', icon: 'paper', primary: true },
+    { label: 'arXiv', note: '2612.11873', href: 'https://arxiv.org/abs/2612.11873', icon: 'external', title: 'The preprint on arXiv' },
     { label: 'Markdown', href: 'static/paper/em-policy-optimization-survey.md', icon: 'markdown', title: 'A plain-Markdown rendering of the paper, generated from the paper’s LaTeX source' },
     { label: 'Code', href: 'https://github.com/agent-lab/em-policy-optimization-survey', icon: 'code' },
     { label: 'Notebooks', href: '#notebooks', icon: 'play', title: 'Notebooks that run in Google Colab' },
     { label: 'BibTeX', href: '#bibtex', icon: 'quote' },
-    { label: 'arXiv', note: 'soon', href: null, title: 'The arXiv link goes live once the preprint is posted' },
     { label: 'OpenReview', note: 'soon', href: null, title: 'The OpenReview thread opens with the TMLR decision' },
   ] as { label: string; note?: string; href: string | null; icon?: string; primary?: boolean; title?: string }[],
   code: 'https://github.com/agent-lab/em-policy-optimization-survey',
