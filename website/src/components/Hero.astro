@@ -22,7 +22,7 @@ const external = (href: string) => /^https?:/.test(href);
         {site.affiliations.map((af, i) => <div><sup>{i + 1}</sup>&#8202;{af}</div>)}
         <div class="lab">
           {site.labs.map((l, i) => (
-            <Fragment>{i > 0 && ' and the '}<a href={l.url} target="_blank" rel="noopener">{l.name}</a></Fragment>
+            <Fragment>{i > 0 && (i === site.labs.length - 1 ? ' and the ' : ', the ')}<a href={l.url} target="_blank" rel="noopener">{l.name}</a></Fragment>
           ))}
         </div>
       </div>

@@ -27,6 +27,7 @@ export const site = {
   labs: [
     { name: 'AgentLab', url: 'https://agent-lab.github.io/' },
     { name: 'Manchester Centre for AI Fundamentals', url: 'https://ai-fundamentals.github.io/' },
+    { name: 'AI Hub in Generative Models', url: 'https://www.genai.ac.uk/' },
   ],
   // href: null shows the link as coming soon.
   links: [

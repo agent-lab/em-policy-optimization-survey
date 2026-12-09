@@ -906,7 +906,7 @@ In this survey paper, we covered expectation-maximization methods for policy opt
 
 ## Acknowledgments
 
-This work was supported by an EPSRC Doctoral Landscape Award (DLA) from UK Research and Innovation (UKRI). We would like to also acknowledge the assistance given by Research IT and the use of the Computational Shared Facility at The University of Manchester.
+This work was supported in part by the Engineering and Physical Sciences Research Council (EPSRC) through the [AI Hub in Generative Models](https://www.genai.ac.uk/) \[grant number EP/Y028805/1\], and by an EPSRC Doctoral Landscape Award (DLA) from UK Research and Innovation (UKRI). We would like to also acknowledge the assistance given by Research IT and the use of the Computational Shared Facility (CSF3) at The University of Manchester.
 
 ## References
 
