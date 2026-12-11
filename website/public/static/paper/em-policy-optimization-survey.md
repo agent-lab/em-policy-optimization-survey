@@ -231,8 +231,6 @@ These works belong to the broader control-as-inference line, in which Kappen et 
 
 ## 4 The Canonical EM Loop
 
-In this section we present mainly methods for control and robotic tasks, which are the earliest and most canonical *materialize-then-project* (Figure 1) methods. We will see the transition of EM into the policy optimization reinforcement learning setting and its application to simple policies and to more general classes such as mixtures of Gaussians and transformers.
-
 > **Figure 1.** The *materialize-then-project* EM Policy Optimization (EM-PO) loop. The *E-step* builds the target $q^\star$ from $\pi_k$ via Equation (4). The *M-step* projects it onto $\pi_\theta$ via Equation (5) and the updated policy becomes the next E-step’s anchor.
 >
 > *E-step*: target, $q^\star\!\propto\!{\pi_k}\,{e^{A/\alpha}}$.
@@ -280,6 +278,8 @@ In this section we present mainly methods for control and robotic tasks, which a
 >   - **IQL**: ${\mu}\,{e^{(Q-V_\psi)/\alpha}}$ (expectile $V_\psi$)
 >
 >   - **ICQ**: ${\mu}\,{e^{Q/\alpha}}/Z(s)$ (in-sample, multi-agent)
+
+In this section we present mainly methods for control and robotic tasks, which are the earliest and most canonical *materialize-then-project* (Figure 1) methods. We will see the transition of EM into the policy optimization reinforcement learning setting and its application to simple policies and to more general classes such as mixtures of Gaussians and transformers.
 
 The EM view of reward maximization traces to the relative payoff procedure of Hinton (1989), which Dayan and Hinton (1997) proved is a form of the EM algorithm (Dempster et al. 1977). Peters and Schaal (2007) cast immediate-reward policy search as an EM problem in their **Reward-weighted regression** (RWR) method. The transformed objective inserts a strictly monotonic reward map $U_\alpha$ so the weighted reward is an (improper) likelihood,
 
@@ -438,13 +438,11 @@ The canonical loop presents policy optimization as a supervised fit. Its weak po
 
 ## 5 Modifications to the Canonical Loop
 
-The *materialize-then-project* loop repeats two moves, an *E-step* that tilts the current policy into an advantage-weighted Boltzmann target and an *M-step* that projects that target back onto the policy by forward-KL weighted MLE (Section 4). The exact-projection variants (Section 5.1) keep the weighted-MLE projection and reshape the *E-step* target, what the exponent scores and what the reweighting multiplies, and we begin to cross from control into language-model alignment. The zero-temperature methods (Section 5.2) take the temperature to zero, collapsing the tilt into a hard accept-if-correct gate and the *M-step* into unweighted supervised fine-tuning (SFT) on the accepted set. The loop then samples responses from the policy, keeps those that pass the check, and fine-tunes the policy on the kept set, which is the form EM takes for reasoning with verifiable answers. The non-weighted-MLE methods (Section 5.3) keep the scalar Boltzmann *E-step* but project by something other than a detached-weight forward KL, a reverse-KL mode-seeking fit, a general $f$-divergence, or a forward-KL fit augmented by a term it cannot express, and the section closes with two boundary cases whose update is a clipped-ratio policy-gradient surrogate. The generative-policy methods (Section 5.4) change the policy class and keep the loop, taking $\pi_\theta$ to be a diffusion or flow-matching model. The log-density $\log\pi_\theta$ is intractable, hence the exact weighted-MLE projection gives way to a weighted matching loss, the *M-step* for generative policies. Some methods modify both steps, and we place them by their most distinctive change.
+The *materialize-then-project* loop repeats two moves, an *E-step* that tilts the current policy into an advantage-weighted Boltzmann target and an *M-step* that projects that target back onto the policy by forward-KL weighted MLE (Section 4). The exact-projection variants (Section 5.1) keep the weighted-MLE projection and reshape the *E-step* target, what the exponent scores and what the reweighting multiplies, and we begin to cross from control into language-model alignment. The zero-temperature methods (Section 5.2) take the temperature to zero, collapsing the tilt into a hard accept-if-correct gate and the *M-step* into unweighted supervised fine-tuning (SFT) on the accepted set. The loop then samples responses from the policy, keeps those that pass the check, and fine-tunes the policy on the kept set, which is the form EM takes for reasoning with verifiable answers. The non-weighted-MLE methods (Section 5.3) keep the scalar Boltzmann *E-step* but project by something other than a detached-weight forward KL, a reverse-KL mode-seeking fit, a general $f$-divergence, or a forward-KL fit augmented by a term it cannot express, and the section closes with two boundary cases whose update is a clipped-ratio policy-gradient surrogate. The generative-policy methods (Section 5.4) change the policy class and keep the loop, taking $\pi_\theta$ to be a diffusion or flow-matching model. The log-density $\log\pi_\theta$ is intractable, hence the exact weighted-MLE projection gives way to a weighted matching loss, the *M-step* for generative policies. Some methods modify both steps, and we place them by their most distinctive change. Figures 2, 3, 4 and 5 map the four families onto the canonical loop.
 
 We include a method if it builds a target distribution over actions or responses and then fits the policy to it. The target can be a set of weighted samples, a closed-form weight or a density, and the fit is open in the divergence or regression loss, extra terms and gradient estimator. A policy-gradient step on the return, or a clipped-ratio surrogate of it, does not fit a target, even when a KL term in the objective implies one. A method whose variants differ in the structure of their update is placed by the variant that departs from the canonical loop, and the family label refers to that variant. Table 4 lists the members of every family, followed by the boundary cases, the methods we do not include, and those that appear only as contrasts.
 
 ### 5.1 Exact-Projection Variants
-
-These methods keep a forward-KL (weighted-MLE or distillation) projection but reshape the *E-step* target and as such are best characterized by what enters the exponent and what the reweighting multiplies, or by the function that replaces the exponential. We will observe the transition of EM from control into language-model alignment, including online learning and verifiable-reward training. Figure 2 maps the variants’ reshaped targets onto the loop.
 
 > **Figure 2.** Modifications to the Canonical Loop: Exact-Projection Variants.
 >
@@ -465,6 +463,8 @@ These methods keep a forward-KL (weighted-MLE or distillation) projection but re
 > - **LPO**: $w^\star_i\propto{\tilde\pi_{k,i}}\,{e^{R_i/\alpha}}$ on the $K$ samples ($\tilde\pi_k$ reweighted by $\pi_k/\pi_b$)
 >
 > - **TPO**: $q_i\propto{\pi_k(y_i\mid x)}\,{e^{u_i/\alpha}}$ on the $K$ samples (group-standardized $u_i$)
+
+These methods keep a forward-KL (weighted-MLE or distillation) projection but reshape the *E-step* target and as such are best characterized by what enters the exponent and what the reweighting multiplies, or by the function that replaces the exponential. We will observe the transition of EM from control into language-model alignment, including online learning and verifiable-reward training. Figure 2 maps the variants’ reshaped targets onto the loop.
 
 **Reward-augmented maximum likelihood** (RAML) (Norouzi et al. 2016) comes from neural structured prediction, but performs a *materialize-then-project* pass on a supervised signal, since the target is built from the label, with no dependence on the current policy. For a ground-truth label $y^{\mathrm{gt}}$ the *E-step* forms
 
@@ -538,10 +538,6 @@ The choice of where the target comes from, regardless of the KL projection, deci
 
 ### 5.2 Zero-Temperature EM
 
-The zero-temperature methods replace the exponential weight of the *E-step* with a hard gate and the *M-step* with unweighted SFT on the accepted set. For a binary reward such as the correctness of a verifiable answer, the gate is the $\alpha\to0^+$ limit of the tilt. This gate is also the exact posterior under the likelihood $p(\mathcal{O}{=}1\mid y)=\mathbf{1}[\mathrm{correct}]$, with no limit taken. For a graded reward, the $\alpha\to0^+$ limit keeps the single best response, which is the best-of-$K$ selection of RAFT. A fixed threshold $\kappa$ gives the gate of the binary reward $\mathbf{1}[r\ge\kappa]$. Keeping the top $k>1$ responses is not a limit of the tilt (Lemma D.11). Like the gate, it still reweights $\pi_k$ by a nondecreasing function of the reward. Proposition D.18 requires this property for the improvement bound.
-
-That SFT is the forward-KL weighted-MLE projection as in Equation (5) with the weight $\exp(A^{\pi_k}/\alpha)$ collapsed to the indicator $\mathbf{1}[\,\mathrm{correct}\,]$. The target $\hat q\propto\pi_k\mathbf{1}[\mathrm{correct}]$ is $\pi_k$ renormalized on the accepted set, not uniform over it. Filtering samples of $\pi_k$ is rejection sampling, so the accepted responses are exact draws from $\hat q$, and equal weights on the sampled accepted responses are the Monte Carlo estimate of $\mathbb{E}_{\hat q}[\log\pi_\theta]$ for every prompt. Equal weights on a pooled batch of accepted responses give every prompt a total weight proportional to its acceptance rate.
-
 > **Figure 3.** Modifications to the Canonical Loop: Zero-Temperature EM.
 >
 > *E-step*: hard gate, $\hat q\!\propto\!{\pi_k}\,{\mathbf{1}[\mathrm{correct}]}$.
@@ -567,6 +563,10 @@ That SFT is the forward-KL weighted-MLE projection as in Equation (5) with the 
 > - **FEM**: $\hat q\approx p(z\mid x,a^{\mathrm{gt}})$, the rationale posterior (compares three proposals)
 >
 > - **EM-NeSy**: $q\propto{p_{\theta_k}(z\mid x)}\,{p(a^{\mathrm{gt}}\mid z)}$ (symbolic program, belief propagation)
+
+The zero-temperature methods replace the exponential weight of the *E-step* with a hard gate and the *M-step* with unweighted SFT on the accepted set. For a binary reward such as the correctness of a verifiable answer, the gate is the $\alpha\to0^+$ limit of the tilt. This gate is also the exact posterior under the likelihood $p(\mathcal{O}{=}1\mid y)=\mathbf{1}[\mathrm{correct}]$, with no limit taken. For a graded reward, the $\alpha\to0^+$ limit keeps the single best response, which is the best-of-$K$ selection of RAFT. A fixed threshold $\kappa$ gives the gate of the binary reward $\mathbf{1}[r\ge\kappa]$. Keeping the top $k>1$ responses is not a limit of the tilt (Lemma D.11). Like the gate, it still reweights $\pi_k$ by a nondecreasing function of the reward. Proposition D.18 requires this property for the improvement bound.
+
+That SFT is the forward-KL weighted-MLE projection as in Equation (5) with the weight $\exp(A^{\pi_k}/\alpha)$ collapsed to the indicator $\mathbf{1}[\,\mathrm{correct}\,]$. The target $\hat q\propto\pi_k\mathbf{1}[\mathrm{correct}]$ is $\pi_k$ renormalized on the accepted set, not uniform over it. Filtering samples of $\pi_k$ is rejection sampling, so the accepted responses are exact draws from $\hat q$, and equal weights on the sampled accepted responses are the Monte Carlo estimate of $\mathbb{E}_{\hat q}[\log\pi_\theta]$ for every prompt. Equal weights on a pooled batch of accepted responses give every prompt a total weight proportional to its acceptance rate.
 
 **Self-Taught Reasoner** (STaR) (Zelikman et al. 2022) applies the loop to reasoning with verifiable answers. It greedily decodes traces, retains those reaching the correct answer ($\hat q\propto\pi_k\mathbf{1}[\mathrm{answer}(y)=a^{\mathrm{gt}}]$), and SFTs on them, restarting all rounds from the base pretrained model to limit overfitting. STaR does not present explicitly as EM. It derives this update as a policy gradient on the expected correctness,
 
@@ -630,8 +630,6 @@ Zero-temperature EM has the cleanest guarantees but the coarsest signal. With a 
 
 ### 5.3 Non-Weighted-MLE M-step Methods
 
-The methods retain the scalar Boltzmann *E-step*, either explicitly or as the target implied by a reference-KL-regularized objective, but replace the weighted-MLE projection with an *M-step* that does not reduce to a detached-weight, forward-KL update. They take three forms. The first is a reverse-KL, mode-seeking projection realized by gradient optimization. The second is a general $f$-divergence projection that can recover KL. The third is a forward-KL fit augmented by a term it cannot express, a policy gradient or a negative-likelihood branch. A fourth, a clipped-ratio policy-gradient surrogate that recomputes the policy likelihood inside the update, is confined to MaxMin-RLHF and AWM, the two boundary cases that close the section (Table 4). Their update is a PPO or GRPO step, and their target is the one that the reference-KL term of their objective implies. Figure 4 maps the replaced projections onto the loop.
-
 > **Figure 4.** Modifications to the Canonical Loop: Non-Weighted-MLE *M-step* Methods. $^\dagger$Boundary case (Table 4).
 >
 > *E-step*: Boltzmann kept, $q^\star\!\propto\!{\pi_k}\,{e^{A/\alpha}}$.
@@ -659,6 +657,8 @@ The methods retain the scalar Boltzmann *E-step*, either explicitly or as the ta
 > - **MaxMin-RLHF$^\dagger$**: $q^\star\propto{\pi_{\mathrm{ref}}}\,{e^{r_{\phi_{o_{\min}}}/\alpha}}$, PPO policy step ($o_{\min}$ the worst-off subgroup)
 >
 > - **AWM$^\dagger$**: $q^\star\propto{\pi_{\mathrm{ref}}}\,{e^{A/\alpha}}$, GRPO M-step, ratio via flow-matching ELBO (signed group-standardized $A$, velocity-space KL)
+
+The methods retain the scalar Boltzmann *E-step*, either explicitly or as the target implied by a reference-KL-regularized objective, but replace the weighted-MLE projection with an *M-step* that does not reduce to a detached-weight, forward-KL update. They take three forms. The first is a reverse-KL, mode-seeking projection realized by gradient optimization. The second is a general $f$-divergence projection that can recover KL. The third is a forward-KL fit augmented by a term it cannot express, a policy gradient or a negative-likelihood branch. A fourth, a clipped-ratio policy-gradient surrogate that recomputes the policy likelihood inside the update, is confined to MaxMin-RLHF and AWM, the two boundary cases that close the section (Table 4). Their update is a PPO or GRPO step, and their target is the one that the reference-KL term of their objective implies. Figure 4 maps the replaced projections onto the loop.
 
 **Supervised policy update** (SPU) (Vuong et al. 2019) has an *E-step* that constructs the advantage-tilted Boltzmann target as MPO and V-MPO do, $q^\star(a\mid s)\propto\pi_k(a\mid s)\exp(A^{\pi_k}(s,a)/\alpha)$, with $\alpha$ the multiplier of an aggregated KL trust region in the derivation. The algorithm tunes $\alpha$ directly as a fixed hyperparameter, and it replaces the per-state clamps of the non-parametric solution with an indicator that drops from the loss the states where the current KL to $\pi_k$ exceeds a per-state budget $\varepsilon_s$. The *M-step* projects this target by the reverse KL, training the network by supervised regression
 
@@ -749,6 +749,24 @@ The methods in this family depart from the weighted-MLE projection on explicitly
 
 ### 5.4 Matching Losses as M-steps for Generative Policies
 
+> **Figure 5.** Modifications to the Canonical Loop: Matching Losses as M-steps for Generative Policies. The diagram shows the canonical target of Figure 1 for reference, and every row gives the weight of one method.
+>
+> *E-step*: Boltzmann kept, $q^\star\!\propto\!{\pi_k}\,{e^{A/\alpha}}$.
+>
+> *M-step*: projection replaced, by ${w_k}\,{\mathcal{L}_{\mathrm{match}}}$.
+>
+> The methods (weighted matching losses):
+>
+> - **QVPO**: ${\max(A,0)}\,{\mathcal{L}_{\mathrm{SM}}}$ (linear; $+$ uniform-action entropy)
+>
+> - **DRWR**: ${e^{R/\alpha}}\,{\mathcal{L}_{\mathrm{SM}}}$ (exponentiated return, as RWR)
+>
+> - **DAWR**: ${e^{A/\alpha}}\,{\mathcal{L}_{\mathrm{SM}}}$ (baselined advantage, as AWR)
+>
+> - **GMPO**: $\tfrac{1}{Z(s)}{e^{(Q-V)/\alpha}}\,{\mathcal{L}_{\mathrm{match}}}$ (score and flow instantiations)
+>
+> - **EFM/QIPO**: ${e^{-\mathcal{E}/\alpha}}\,{\mathcal{L}_{\mathrm{FM}}}$, $\mathcal{E}=-Q$ (exact at the optimum)
+
 Recent advances in generative models have promoted interest in their use as highly expressive policies. One of the biggest challenges in training them is that, when parameterizing $\pi_{\theta}$ as a diffusion (Sohl-Dickstein et al. 2015; Ho et al. 2020) or flow matching (Lipman et al. 2023) model, the evaluation of $\log\pi_\theta(a\mid s)$ is generally prohibitive. While many alternatives have surged to tackle this challenge, in this work we focus on a class of methods that fits in the EM mold. These methods keep the Boltzmann *E-step* but replace the exact weighted-MLE projection with a weighted *matching loss*. To keep the focus of this section on RL and presenting the methods within the EM framework, we refer the reader to the excellent resources by Lai et al. (2025) and Lipman et al. (2024) for further background in flow-based generative modeling.
 
 Specifically, a diffusion policy (Chi et al. 2023) represents $\pi_\theta(a\mid s)$ as the marginal of a reverse denoising process, where the action may vary from robotic control (Ren et al. 2025) to a generated image (Black et al. 2024). Starting from Gaussian noise $a^{(N)}\sim\mathcal{N}(0,I)$, the policy iteratively denoises through learned transitions $p_\theta(a^{(n-1)}\mid a^{(n)}, s)$ for $n=N,\dots,1$, producing a clean action $a^{(0)}$ that the environment receives. The parenthesized superscript $(n)$ indexes the denoising step of the policy’s internal generation process, distinct from the MDP time step $t$. With this formulation, $\log\pi_\theta(a\mid s)$ may be characterized by the following ELBO
@@ -800,24 +818,6 @@ w_k(s, a^{(0)}) = \exp\!\Big(\frac{A^{\pi_k}(s, a^{(0)})}{\alpha}\Big) \tag{39}
 $$
 
 is the Boltzmann weight from the *E-step*, formed at $\pi_k$ and detached from $\theta$. The weight is formed at $\pi_k$, the policy appears in the training loss and nowhere else, and the *M-step* is a regression onto a fixed target. Since $-\log\pi_\theta\le\mathcal{L}_{\mathrm{ELBO}}$ and $w_k\ge0$, taking $\mathcal{L}_{\mathrm{match}}=\mathcal{L}_{\mathrm{ELBO}}$ turns Equation (38) into an upper bound on the forward KL $D_{\mathrm{KL}}(q^\star\Vert\pi_\theta)$, weighted per state by $Z_k(s)=\mathbb{E}_{\pi_k}[w_k]$ up to a constant in $\theta$, so every *M-step* decreases this bound. This does not apply directly to Equation (36), which is not in general an upper bound on $-\log\pi_\theta$. In particular, Song et al. (2021) show that a weighted combination of score-matching losses bounds the KL under a specific weighting of the denoising steps, which the uniform weighting of Equation (36) does not match in general. With $\mathcal{L}_{\mathrm{SM}}$, the *M-step* therefore minimizes a surrogate, not a bound. Nevertheless, since $w_k$ is detached, the objective in every state is simply the matching loss under $q^\star$ scaled by $Z_k(s)$. With sufficient capacity, the minimizer is therefore the score or velocity field of $q^\star$ at every noise level, whatever the per-step weighting. Figure 5 maps the weighted losses onto the loop.
-
-> **Figure 5.** Modifications to the Canonical Loop: Matching Losses as M-steps for Generative Policies. The diagram shows the canonical target of Figure 1 for reference, and every row gives the weight of one method.
->
-> *E-step*: Boltzmann kept, $q^\star\!\propto\!{\pi_k}\,{e^{A/\alpha}}$.
->
-> *M-step*: projection replaced, by ${w_k}\,{\mathcal{L}_{\mathrm{match}}}$.
->
-> The methods (weighted matching losses):
->
-> - **QVPO**: ${\max(A,0)}\,{\mathcal{L}_{\mathrm{SM}}}$ (linear; $+$ uniform-action entropy)
->
-> - **DRWR**: ${e^{R/\alpha}}\,{\mathcal{L}_{\mathrm{SM}}}$ (exponentiated return, as RWR)
->
-> - **DAWR**: ${e^{A/\alpha}}\,{\mathcal{L}_{\mathrm{SM}}}$ (baselined advantage, as AWR)
->
-> - **GMPO**: $\tfrac{1}{Z(s)}{e^{(Q-V)/\alpha}}\,{\mathcal{L}_{\mathrm{match}}}$ (score and flow instantiations)
->
-> - **EFM/QIPO**: ${e^{-\mathcal{E}/\alpha}}\,{\mathcal{L}_{\mathrm{FM}}}$, $\mathcal{E}=-Q$ (exact at the optimum)
 
 As a representative of this class of methods, Ding et al. (2024) present **Q-weighted Variational Policy Optimization** (QVPO), deriving a Q-weighted variational loss that, when $Q\ge0$, provides a tight lower bound on the policy objective for diffusion policies in online RL. Unlike other methods in this family, QVPO does not use the Boltzmann weight in Equation (39). Arguing that the exponential weights used by AWR and EDP are too conservative for online RL, Ding et al. (2024) make the *E-step* weight in QVPO *linear* in $Q$, and the corresponding one-step target is $p(a\mid s)\propto\pi_k(a\mid s)\,Q(s,a)$ on $\{Q>0\}$. To handle negative values, the weight is passed through either a floored-$Q$ transform (*qcut*) or the advantage transform $w(s,a)=\max\big(Q(s,a)-\bar V(s),\,0\big)$ (*qadv*), where $\bar V(s)$ is the mean $Q$ over samples from the current policy. The weight is still detached and multiplies the *M-step* score-matching loss, so the update keeps the detached-weight matching-loss form in Equation (38) with a non-Boltzmann $w_k$ (cf. Table 5). QVPO adds an entropy regularization term in the form of a denoising loss on uniformly sampled actions, with the goal of encouraging exploration. This targets a failure mode they observe for diffusion policies, where exploration diminishes as the number of diffusion steps is reduced. QVPO uses an efficient behavior policy that samples several actions from the diffusion policy, then uses the one with the highest $Q$, which reduces the diffusion policy’s variance and improves sample efficiency during online interaction.
 
