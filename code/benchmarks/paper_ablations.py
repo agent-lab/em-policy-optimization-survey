@@ -28,6 +28,7 @@ SEEDS = {"vmpo": 5, "mpo": 3, "ppo": 3}
 DEFAULT_COLOR = "#0b0b0b"
 SLOTS = ("#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4")   # validated categorical order
 MARKERS = ("o", "s", "^")   # one per task in the overview, so it reads without color
+PANEL = "#f3f3f3"           # plot-area gray, lighter than the #ebebeb of ggplot
 TEXT_WIDTH = 6.5            # the survey's \textwidth in inches
 
 
@@ -291,9 +292,12 @@ def style(plt) -> None:
         "font.family": "serif", "font.serif": ["cmr10"], "mathtext.fontset": "cm",
         "axes.formatter.use_mathtext": True, "font.size": 8, "axes.titlesize": 8.5, "axes.labelsize": 8,
         "legend.fontsize": 7.5, "legend.title_fontsize": 7.5, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5,
-        "axes.edgecolor": "#8a8984", "axes.linewidth": 0.6, "xtick.color": "#52514e", "ytick.color": "#52514e",
-        "axes.labelcolor": "#0b0b0b", "axes.spines.top": False, "axes.spines.right": False,
-        "axes.grid": True, "grid.color": "#e6e5e1", "grid.linewidth": 0.5, "pdf.fonttype": 42,
+        # a light gray plot area with white grid lines, and the axis lines and tick marks left out
+        "axes.facecolor": PANEL, "axes.axisbelow": True, "axes.labelcolor": "#0b0b0b",
+        "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False, "axes.spines.bottom": False,
+        "xtick.color": "#0b0b0b", "ytick.color": "#0b0b0b", "xtick.major.size": 0, "ytick.major.size": 0,
+        "xtick.minor.size": 0, "ytick.minor.size": 0,
+        "axes.grid": True, "grid.color": "white", "grid.linewidth": 0.8, "pdf.fonttype": 42,
     })
 
 
@@ -358,7 +362,7 @@ def curves_figure(data, rows, paths) -> None:
                 color = DEFAULT_COLOR if i == 0 else SLOTS[(i - 1) % len(SLOTS)]
                 (handles[label],) = ax.plot(steps / 1e6, mean, color=color, lw=1.5 if i == 0 else 1.1,
                                             zorder=3 if i == 0 else 2)
-                ax.fill_between(steps / 1e6, mean - std, mean + std, color=color, alpha=0.12, lw=0)
+                ax.fill_between(steps / 1e6, mean - std, mean + std, color=color, alpha=0.2, lw=0)
             zero_based(ax)
             if r == 0:
                 ax.set_title(short(env))
@@ -445,7 +449,7 @@ def overview_figure(data, paths) -> None:
     for p, ax in enumerate(axes):
         ax.set_title(OVERVIEW[p][0])
         ax.axvline(1, color=DEFAULT_COLOR, lw=0.8, zorder=1)
-        ax.axvline(0, color="#8a8984", lw=0.6, ls=":", zorder=1)
+        ax.axvline(0, color="#6f6e6a", lw=0.6, ls=":", zorder=1)
         for q, y, e, ratio, std in points:
             if q == p:
                 handles[e] = ax.errorbar(ratio, y + (e - 1) * 0.25, xerr=std, fmt=MARKERS[e], color=SLOTS[e], ms=3.2,
@@ -456,16 +460,14 @@ def overview_figure(data, paths) -> None:
             if q == p and header:
                 ax.text(0.005, y + 0.15, text, transform=ax.get_yaxis_transform(), fontfamily="cmti10", fontsize=7.5,
                         va="center", ha="left", color="#0b0b0b",
-                        bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
+                        bbox=dict(facecolor=PANEL, edgecolor="none", pad=0.6))
                 if y:
-                    ax.axhline(y - 0.5, color="#c9c8c3", lw=0.5, zorder=0)
+                    ax.axhline(y - 0.5, color="#a9a8a3", lw=0.5, zorder=1)
         ax.set_ylim(lines - 0.5, -0.6)
         ax.set_xlim(lo, hi)
         ax.xaxis.set_major_locator(MultipleLocator(0.5))
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"${v:g}$"))
         ax.grid(axis="y", visible=False)
-        ax.tick_params(axis="y", length=0)
-        ax.spines["left"].set_visible(False)
         ax.set_xlabel("return relative to the default")
     axes[-1].legend([handles[e] for e in sorted(handles)], [short(env) for env in ENVS], loc="lower right",
                     frameon=False, handletextpad=0.3)
