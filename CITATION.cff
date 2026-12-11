@@ -1,8 +1,9 @@
 # Citation metadata for this repository (https://citation-file-format.github.io).
 # GitHub reads it for the "Cite this repository" button; Zenodo reads it on release.
 #
-# On acceptance: drop `status: submitted` under preferred-citation and add the
-# OpenReview `url` (and volume/month if TMLR assigns them). On a tagged release,
+# On acceptance: drop `status: submitted` under preferred-citation and point its
+# `url` at OpenReview (and add volume/month if TMLR assigns them); the arXiv DOI
+# stays under its identifiers. On a tagged release,
 # add `version` and `date-released`. Add each author's `orcid` when known.
 
 cff-version: 1.2.0
@@ -80,6 +81,11 @@ preferred-citation:
   journal: "Transactions on Machine Learning Research"
   year: 2026
   status: submitted
+  url: "https://arxiv.org/abs/2612.11873"
+  identifiers:
+    - type: doi
+      value: 10.48550/arXiv.2612.11873
+      description: "The arXiv preprint"
   authors:
     - given-names: Adrian Mircea
       family-names: Nenu

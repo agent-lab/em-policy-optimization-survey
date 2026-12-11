@@ -57,14 +57,18 @@ export const site = {
   ],
   license: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
   bibtex: `@article{nenu2026emsurvey,
-  title   = {A Survey of Expectation-Maximization Methods for Policy
-             Optimization in Deep Reinforcement Learning},
-  author  = {Nenu, Adrian Mircea and Dash, Satya Prakash and Yeom-Song, Victor M.
-             and Huo, Yingxiao and Zhang, Beining and Zhou, Yihe
-             and Abdi, Hossein and Bennett, Brendan and Kaski, Samuel
-             and Sun, Mingfei},
-  journal = {Transactions on Machine Learning Research (under review)},
-  year    = {2026}
+  title         = {A Survey of Expectation-Maximization Methods for Policy
+                   Optimization in Deep Reinforcement Learning},
+  author        = {Nenu, Adrian Mircea and Dash, Satya Prakash
+                   and Yeom-Song, Victor M. and Huo, Yingxiao and Zhang, Beining
+                   and Zhou, Yihe and Abdi, Hossein and Bennett, Brendan
+                   and Kaski, Samuel and Sun, Mingfei},
+  journal       = {Transactions on Machine Learning Research (under review)},
+  year          = {2026},
+  eprint        = {2612.11873},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.11873}
 }`,
 };
 
